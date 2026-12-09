@@ -1,0 +1,47 @@
+---
+import { site, t } from '../i18n/site';
+import type { Lang } from '../i18n/site';
+import { url } from '../lib/url';
+const { lang = 'es' } = Astro.props as { lang?: Lang };
+const tr = t(lang);
+const prefix = lang === 'en' ? '/en' : '';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">{site.name}</span>
+        <p>{lang === 'es' ? 'EducaciÃ³n y creaciÃ³n tecnolÃ³gica. ElectrÃ³nica, robÃ³tica, IA y programaciÃ³n mediante comprensiÃ³n, experimentaciÃ³n y proyectos.' : 'Technology education and creation. Electronics, robotics, AI and programming through understanding, experimentation and projects.'}</p>
+        <p style="margin-top:14px; color:#8fb3b8; font-family:'Sora',sans-serif; font-weight:600;">{site.tagline}</p>
+      </div>
+      <div>
+        <h4>{lang === 'es' ? 'LÃ­neas' : 'Tracks'}</h4>
+        <ul>
+          <li><a href={url(`${prefix}/jovenes/`)}>{tr.nav.youth}</a></li>
+          <li><a href={url(`${prefix}/tecnologia/`)}>{tr.nav.adults}</a></li>
+          <li><a href={url(`${prefix}/recursos/`)}>{tr.nav.resources}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{lang === 'es' ? 'Proyecto' : 'Project'}</h4>
+        <ul>
+          <li><a href={url(`${prefix}/proyecto/`)}>{tr.nav.project}</a></li>
+          <li><a href={url(`${prefix}/contacto/`)}>{tr.nav.contact}</a></li>
+          <li><a href={url(`${prefix}/privacidad/`)}>{tr.footer.privacy}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>{lang === 'es' ? 'Contacto' : 'Contact'}</h4>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
+          <li><a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Â© {new Date().getFullYear()} {tr.footer.rights}. {lang === 'es' ? 'Marca en preparaciÃ³n.' : 'Brand in preparation.'}</span>
+      <span>{tr.footer.made}</span>
+    </div>
+  </div>
+</footer>

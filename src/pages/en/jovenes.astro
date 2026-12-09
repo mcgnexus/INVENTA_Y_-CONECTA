@@ -1,0 +1,97 @@
+---
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import LedGame from '../../components/LedGame.astro';
+import { site } from '../../i18n/site';
+---
+<Base title="Youth" description="Inventa y Conecta Youth: electronics, robotics and STEM projects for children from age 8 and young people." lang="en" path="/en/jovenes/">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Youth</p>
+      <p class="eyebrow">Learning track</p>
+      <h1>Inventa y Conecta Youth</h1>
+      <p class="lead">Electronics, robotics, scientific experimentation and STEM projects for children from age 8 and secondary-school students.</p>
+      <p style="margin-top:16px;"><span class="tag tag-prep">In preparation</span> <span style="color:#6a7a7d; font-size:0.92rem;">The workshop offer is being defined.</span></p>
+    </div>
+  </section>
+  <section class="section" id="taller-stem-nerja" aria-labelledby="workshop-title">
+    <div class="container">
+      <article class="card event-details reveal">
+        <div class="event-details-heading">
+          <p class="eyebrow">Special workshop Â· Nerja</p>
+          <h2 id="workshop-title">Little inventors, big ideas!</h2>
+          <p class="lead">Weâ€™ll build Christmas lights that change color according to ambient light using an LDR (photoresistor).</p>
+        </div>
+        <dl class="event-facts">
+          <div><dt>Date</dt><dd>Saturday, December 19, 2026</dd></div>
+          <div><dt>Time</dt><dd>10:00â€“13:00</dd></div>
+          <div><dt>Venue</dt><dd>Academia Aprende InglÃ©s Jugando, Nerja</dd></div>
+          <div><dt>Age</dt><dd>Children aged 8â€“12</dd></div>
+          <div><dt>Price</dt><dd>â‚¬30 per participant, materials included</dd></div>
+          <div><dt>Instructor</dt><dd>Manuel Carrasco GarcÃ­a</dd></div>
+        </dl>
+        <div class="event-extra">
+          <h3>Weâ€™ll also experiment with</h3>
+          <p>Multimeters, cells and batteries; resistors and LEDs; motors and servomotors; and the ESP32 board.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href={site.phoneHref}>Call for information and registration: {site.phoneDisplay}</a>
+          <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Register via WhatsApp</a>
+        </div>
+        <p class="event-poster-link">
+          <a href={url('/jovenes/#cartel-taller-stem-nerja')}>View the original Spanish workshop poster</a>
+        </p>
+      </article>
+    </div>
+  </section>
+  <LedGame lang="en" />
+  <section class="section">
+    <div class="container grid-2" style="gap:48px; align-items:start;">
+      <div class="reveal">
+        <h2>Learning by doing, with guidance</h2>
+        <p>Activities are adapted to age, experience, autonomy, materials and supervision conditions. No prior knowledge is required for introductory activities.</p>
+        <p>Participation responds to each learner's interest and respects different learning paces. The goal is not for everyone to get the same result, but to build knowledge, judgment and confidence.</p>
+        <div class="notice" style="margin-top:20px;"><strong>Small groups (design goal).</strong> Groups of 6 to 8 participants maximum are preferred, subject to the activity, space and available supervision.</div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>What we work on</h3>
+          <ul class="info-list">
+            <li><span class="k">Electronics</span><span>Components, circuits, measurement and meaningful building.</span></li>
+            <li><span class="k">Robotics</span><span>Building, control and challenge solving.</span></li>
+            <li><span class="k">STEM</span><span>Projects connecting science, technology and creativity.</span></li>
+            <li><span class="k">Projects</span><span>From a question to an idea of their own, step by step.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">How an activity works</p>
+      <h2>From question to project</h2>
+      <div class="steps" style="margin-top:24px;">
+        <div class="step reveal"><div class="step-num">1</div><h3>Question</h3><p>A real situation sparks curiosity.</p></div>
+        <div class="step reveal"><div class="step-num">2</div><h3>Concept</h3><p>A short, clear explanation.</p></div>
+        <div class="step reveal"><div class="step-num">3</div><h3>Build</h3><p>Hands-on building with guidance and suitable materials.</p></div>
+        <div class="step reveal"><div class="step-num">4</div><h3>Observe</h3><p>Measure, compare and understand what happens.</p></div>
+        <div class="step reveal"><div class="step-num">5</div><h3>Your idea</h3><p>Try a safe change of your own.</p></div>
+        <div class="step reveal"><div class="step-num">6</div><h3>Continue</h3><p>Review and plan the next step.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid-2" style="gap:40px;">
+      <div class="reveal">
+        <p class="eyebrow">Safety and care</p>
+        <h2>Experiment safely</h2>
+        <p>Activities are selected based on age, experience and risk. Low-voltage setups, appropriate components and supervision are prioritized.</p>
+        <p>Low voltage alone does not guarantee safety: batteries, small parts, materials, connections and possible heating are also assessed. Soldering/desoldering, when appropriate, is only considered for older participants in suitable activities with direct supervision.</p>
+      </div>
+      <div class="reveal">
+        <div class="notice-teal"><strong>For families.</strong> You don't need to master the subject. You can support curiosity by asking what was built, listening to the explanation and exploring how to continue safely together.</div>
+        <div class="card" style="margin-top:20px;"><h3>Want information?</h3><p>When places or activities open, we will announce it through the contact channels.</p><a class="btn btn-primary btn-small" href={url('/en/contacto/#youth')}>Family contact</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

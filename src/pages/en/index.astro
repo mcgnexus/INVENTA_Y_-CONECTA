@@ -1,0 +1,151 @@
+---
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../i18n/site';
+const lang = 'en';
+---
+<Base title={site.name} description="Inventa y Conecta: technology education and creation. Electronics, robotics, AI and programming through understanding, experimentation and projects." lang={lang} path="/en/">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Technology education and creation</p>
+        <h1>Understand.<br/>Experiment.<br/>Create.</h1>
+        <p class="lead">We bring electronics, robotics, artificial intelligence and programming closer through clear explanations, meaningful experimentation and hands-on projects.</p>
+        <p class="origin">â€œUnderstanding how things work is the first step to imagining how they could be.â€</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/en/jovenes/')}>Youth track</a>
+          <a class="btn btn-outline" href={url('/en/tecnologia/')}>Technology track</a>
+        </div>
+        <p style="margin-top:18px; font-size:0.9rem; color:#6a7a7d;"><span class="tag tag-prep">In preparation</span> &nbsp;We are building the offer. <a href={url('/en/contacto/')}>Contact us</a> for updates.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="circuit-canvas" aria-hidden="true">
+          <svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(125,218,213,0.08)" stroke-width="1"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <rect width="600" height="420" fill="url(#grid)"/>
+            <g stroke="#2a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M80 100 H200 V160 H320 V100 H440"/><path d="M80 300 H180 V240 H300 V320 H440 V260"/><path d="M200 160 V240"/><path d="M320 100 V60 H520 V200 H440 V260"/><path d="M180 240 L120 240 V180"/>
+            </g>
+            <g fill="#123B46" stroke="#19A7A1" stroke-width="2.5">
+              <circle cx="80" cy="100" r="8"/><circle cx="440" cy="100" r="8"/><circle cx="80" cy="300" r="8"/><circle cx="440" cy="260" r="8"/><circle cx="200" cy="160" r="7"/><circle cx="320" cy="100" r="7"/><circle cx="180" cy="240" r="7"/><circle cx="300" cy="320" r="7"/>
+            </g>
+            <rect x="240" y="170" width="100" height="70" rx="8" fill="#0f3a44" stroke="#19A7A1" stroke-width="2"/>
+            <text x="290" y="200" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#7ddad5" font-weight="700">IDEA</text>
+            <text x="290" y="220" text-anchor="middle" font-family="Sora,sans-serif" font-size="8" fill="#9ac5c3">â†’ PROJECT</text>
+            <g stroke="#19A7A1" stroke-width="2"><line x1="240" y1="190" x2="225" y2="190"/><line x1="240" y1="210" x2="225" y2="210"/><line x1="340" y1="190" x2="355" y2="190"/><line x1="340" y1="210" x2="355" y2="210"/></g>
+            <g filter="url(#glow)"><circle cx="290" cy="205" r="18" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.6"/><circle cx="290" cy="205" r="4" fill="#F2A541"/></g>
+            <circle r="4" fill="#F2A541" filter="url(#glow)"><animateMotion dur="4s" repeatCount="indefinite" path="M80 100 H200 V160 H320 V100 H440"/></circle>
+            <circle r="4" fill="#7ddad5" filter="url(#glow)"><animateMotion dur="5s" repeatCount="indefinite" path="M80 300 H180 V240 H300 V320 H440 V260"/></circle>
+            <circle r="3" fill="#F2A541" filter="url(#glow)"><animateMotion dur="3.5s" repeatCount="indefinite" path="M320 100 V60 H520 V200 H440 V260"/></circle>
+            <text x="80" y="82" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">understand</text>
+            <text x="290" y="350" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">experiment</text>
+            <text x="480" y="90" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">create</text>
+            <g transform="translate(400,290)"><path d="M0 0 L10 0 L15 -10 L25 10 L35 -10 L45 10 L50 0 L60 0" fill="none" stroke="#F2A541" stroke-width="2"/></g>
+          </svg>
+        </div>
+        <div class="hero-badge"><span class="dot"></span> Learn by doing</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section event-promo" aria-labelledby="event-promo-title">
+    <div class="container">
+      <article class="event-promo-card reveal">
+        <div>
+          <p class="eyebrow">Upcoming STEM workshop Â· Nerja</p>
+          <h2 id="event-promo-title">Little inventors, big ideas!</h2>
+          <p class="lead">On December 19, 2026, weâ€™ll build Christmas lights that change color according to ambient light, using an LDR.</p>
+          <p><strong>10:00â€“13:00 Â· Ages 8â€“12 Â· â‚¬30</strong> per participant, materials included.</p>
+          <p>Academia Aprende InglÃ©s Jugando, Nerja.</p>
+        </div>
+        <div class="actions event-actions">
+          <a class="btn btn-primary" href={url('/en/jovenes/#taller-stem-nerja')}>Details and registration</a>
+          <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Two tracks, one philosophy</p>
+      <h2>Learn technology with purpose</h2>
+      <p class="lead">We share the same name, values and method. We adapt language, examples and projects to each person.</p>
+      <div class="grid-2" style="margin-top:32px;">
+        <article class="card reveal">
+          <div class="card-icon icon-teal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <span class="tag tag-prep">In preparation</span>
+          <h3>Inventa y Conecta Youth</h3>
+          <p>For children from age 8 and secondary-school students. Electronics, robotics, scientific experimentation and STEM projects.</p>
+          <ul><li>Clear explanations and hands-on projects</li><li>Small groups (target: 6â€“8 participants)</li><li>No prior knowledge needed for introductory activities</li></ul>
+          <p style="margin-top:18px;"><a class="btn btn-small btn-outline" href={url('/en/jovenes/')}>See the track</a></p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon icon-petrol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 9l2 2 4-4"/></svg></div>
+          <span class="tag tag-prep">In preparation</span>
+          <h3>Inventa y Conecta Technology</h3>
+          <p>For adults. Artificial intelligence, programming and applied technology, with judgment and practical use.</p>
+          <ul><li>Understand the tool before using it</li><li>Clear level and goals for each course</li><li>Applied to work and personal learning</li></ul>
+          <p style="margin-top:18px;"><a class="btn btn-small btn-outline" href={url('/en/tecnologia/')}>See the track</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">How we learn</p>
+      <h2>A method in three steps</h2>
+      <p class="lead">The motto is not decoration: it shapes every activity.</p>
+      <div class="steps" style="margin-top:28px;">
+        <div class="step reveal"><div class="step-num">01</div><h3>Understand</h3><p>We start from a real question and explain concepts clearly, without empty shortcuts.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h3>Experiment</h3><p>We build, test, measure and observe. A mistake also teaches when analyzed calmly and safely.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h3>Create</h3><p>Each person turns learning into their own idea or a real application, with guidance and judgment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:center; gap:48px;">
+        <div class="reveal">
+          <p class="eyebrow">Resources and practice</p>
+          <h2>Test, measure and understand</h2>
+          <p class="lead">We are preparing a space with interactive activities and downloadable resources to keep learning beyond the workshop.</p>
+          <p>You can already try the series/parallel battery simulator: the same experience that helps you understand why voltage changes.</p>
+          <div class="actions"><a class="btn btn-primary" href={url('/en/recursos/')}>Go to resources</a></div>
+        </div>
+        <div class="reveal">
+          <div class="code-block" aria-label="Code example">
+<span class="cm">// An idea becomes a project</span>
+<span class="kw">const</span> project = &#123;
+  question: <span class="st">"What happens in series?"</span>,
+  steps: [<span class="st">"understand"</span>, <span class="st">"experiment"</span>, <span class="st">"create"</span>],
+  measure(value) &#123;
+    <span class="kw">return</span> value.<span class="fn">observe</span>().<span class="fn">compare</span>().<span class="fn">learn</span>();
+  &#125;
+&#125;;
+
+<span class="kw">export</span> <span class="kw">default</span> project;
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="banner reveal">
+        <div>
+          <p class="eyebrow" style="color:#7ddad5;">Contact</p>
+          <h2>Interested? Let's talk.</h2>
+          <p>The offer is in preparation. If you want information about youth workshops or adult technology training, write to us and we will contact you when there is news.</p>
+        </div>
+        <div class="actions" style="margin-top:0;">
+          <a class="btn btn-primary" href={url('/en/contacto/')}>Contact</a>
+          <a class="btn btn-ghost" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

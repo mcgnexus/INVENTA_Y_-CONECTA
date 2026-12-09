@@ -1,0 +1,43 @@
+---
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../i18n/site';
+---
+<Base title="Privacy" description="Privacy information for Inventa y Conecta." lang="en" path="/en/privacidad/">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Privacy</p>
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy</h1>
+      <p class="lead">Basic information about data handling on this website, aligned with the project's approach: minimal data and clear purpose.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="card reveal">
+        <h2>Summary</h2>
+        <ul>
+          <li>This website does not collect personal data through its own forms and does not require an account to use open resources.</li>
+          <li>If you contact us by email or WhatsApp, we will use your data only to reply to your request.</li>
+          <li>We do not sell data or share it for advertising purposes.</li>
+          <li>Activities and resources for minors are planned without requesting unnecessary personal data.</li>
+        </ul>
+      </div>
+      <div class="reveal" style="margin-top:28px;">
+        <h2>Controller</h2>
+        <p><strong>Inventa y Conecta</strong> (a project by Manuel Carrasco). Contact: <a href={`mailto:${site.email}`}>{site.email}</a> Â· <a href={site.phoneHref}>{site.phoneDisplay}</a>.</p>
+        <h2>Data that may be processed</h2>
+        <p>Only what you voluntarily provide when contacting us (e.g. name, email, phone and your message). The channels (email/WhatsApp) have their own policies.</p>
+        <h2>Purpose and basis</h2>
+        <p>To answer information requests about youth workshops or adult training, and manage related communications. Basis: your request/interest when contacting us.</p>
+        <h2>Retention</h2>
+        <p>For the time needed to handle the request and, where applicable, keep the contact you asked for. You can request deletion by writing to the contact email.</p>
+        <h2>Your rights</h2>
+        <p>You may request access, rectification, erasure, objection, restriction and portability where applicable by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <h2>Cookies and third-party services</h2>
+        <p>This version uses no tracking or analytics cookies of its own. Typography fonts are loaded from Google Fonts for visual presentation; that service may receive technical data (such as IP) under its own policy. Account features (when enabled) will use minimal authentication/data and will be documented here before launch.</p>
+        <div class="notice" style="margin-top:24px;"><strong>Note.</strong> This text is informational and provisional, matching the project's preparation phase. It will be reviewed and expanded before launching features that collect personal data or use additional services.</div>
+      </div>
+    </div>
+  </section>
+</Base>

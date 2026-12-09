@@ -1,0 +1,115 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import LedGame from '../components/LedGame.astro';
+import { site } from '../i18n/site';
+---
+<Base title="Jóvenes" description="Línea Inventa y Conecta Jóvenes: electrónica, robótica y proyectos STEM para niños desde 8 años y jóvenes." lang="es" path="/jovenes/">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Jóvenes</p>
+      <p class="eyebrow">Línea formativa</p>
+      <img class="line-logo" src={url('/identidad/linea-jovenes.svg')} alt="Inventa y Conecta Jóvenes" width="720" height="145" />
+      <h1>Inventa y Conecta Jóvenes</h1>
+      <p class="lead">Electrónica, robótica, experimentación científica y proyectos STEM para niños desde 8 años y jóvenes de secundaria y bachillerato.</p>
+      <p style="margin-top:16px;"><span class="tag tag-prep">En preparación</span> <span style="color:#6a7a7d; font-size:0.92rem;">La oferta de talleres se está concretando.</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="taller-stem-nerja" aria-labelledby="workshop-title">
+    <div class="container">
+      <article class="card event-details reveal">
+        <div class="event-details-heading">
+          <p class="eyebrow">Taller especial · Nerja</p>
+          <h2 id="workshop-title">¡Pequeños inventores, grandes ideas!</h2>
+          <p class="lead">Construiremos luces de Navidad que cambian de color según la luz ambiente mediante una LDR (fotorresistencia).</p>
+        </div>
+        <dl class="event-facts">
+          <div><dt>Fecha</dt><dd>Sábado, 19 de diciembre de 2026</dd></div>
+          <div><dt>Horario</dt><dd>10:00–13:00</dd></div>
+          <div><dt>Lugar</dt><dd>Academia Aprende Inglés Jugando, Nerja</dd></div>
+          <div><dt>Edad</dt><dd>Niños y niñas de 8 a 12 años</dd></div>
+          <div><dt>Precio</dt><dd>30 € por participante, material incluido</dd></div>
+          <div><dt>Imparte</dt><dd>Manuel Carrasco García</dd></div>
+        </dl>
+        <div class="event-extra">
+          <h3>También experimentaremos con</h3>
+          <p>Tester, pilas y baterías; resistencias y luces LED; motores y servomotores; y la placa ESP32.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href={site.phoneHref}>Llamar para información e inscripción: {site.phoneDisplay}</a>
+          <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
+        </div>
+        <figure class="event-poster" id="cartel-taller-stem-nerja">
+          <a href={url('/cartel-taller-stem-nerja.jpeg')} target="_blank" rel="noopener" aria-label="Ampliar cartel del taller STEM de Nerja">
+            <img src={url('/cartel-taller-stem-nerja.jpeg')} alt="Cartel anunciador del taller STEM de Nerja: Pequeños inventores, grandes ideas, el 19 de diciembre de 2026" loading="lazy" />
+          </a>
+          <figcaption>Cartel anunciador. Pulsa sobre la imagen para verla a tamaño completo.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <LedGame lang="es" />
+
+  <section class="section">
+    <div class="container grid-2" style="gap:48px; align-items:start;">
+      <div class="reveal">
+        <h2>Aprender haciendo, con acompañamiento</h2>
+        <p>Las actividades se ajustan a la edad, la experiencia, la autonomía, los materiales y las condiciones de supervisión. No se requieren conocimientos previos en las actividades introductorias.</p>
+        <p>La participación responde al interés de cada alumno y respeta los distintos ritmos de aprendizaje. El objetivo no es que todos obtengan el mismo resultado, sino que desarrollen conocimientos, criterio y confianza.</p>
+        <div class="notice" style="margin-top:20px;">
+          <strong>Grupos reducidos (objetivo de diseño).</strong> Se prefieren grupos de 6 a 8 participantes como máximo, sujetos a la actividad, el espacio y la supervisión disponible.
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>Qué se trabaja</h3>
+          <ul class="info-list">
+            <li><span class="k">Electrónica</span><span>Componentes, circuitos, medidas y montaje con sentido.</span></li>
+            <li><span class="k">Robótica</span><span>Montaje, control y resolución de retos.</span></li>
+            <li><span class="k">STEM</span><span>Proyectos que conectan ciencia, tecnología y creatividad.</span></li>
+            <li><span class="k">Proyectos</span><span>De la pregunta a una idea propia, paso a paso.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">Cómo será una actividad</p>
+      <h2>De la pregunta al proyecto</h2>
+      <div class="steps" style="margin-top:24px;">
+        <div class="step reveal"><div class="step-num">1</div><h3>Pregunta</h3><p>Una situación cercana abre la curiosidad.</p></div>
+        <div class="step reveal"><div class="step-num">2</div><h3>Concepto</h3><p>Explicación breve y comprensible.</p></div>
+        <div class="step reveal"><div class="step-num">3</div><h3>Construcción</h3><p>Montaje con acompañamiento y materiales adecuados.</p></div>
+        <div class="step reveal"><div class="step-num">4</div><h3>Observación</h3><p>Medir, comparar y entender qué ocurre.</p></div>
+        <div class="step reveal"><div class="step-num">5</div><h3>Tu idea</h3><p>Probar una modificación segura y propia.</p></div>
+        <div class="step reveal"><div class="step-num">6</div><h3>Continuar</h3><p>Repasar y proponer el siguiente paso.</p></div>
+      </div>
+      <p style="margin-top:18px; color:#6a7a7d; font-size:0.92rem;">La dificultad, los materiales, la duración y la autonomía se adaptan a cada grupo. Algunos proyectos podrán desarrollarse en varias sesiones cuando el formato lo permita.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="gap:40px;">
+      <div class="reveal">
+        <p class="eyebrow">Seguridad y cuidado</p>
+        <h2>Experimentar con seguridad</h2>
+        <p>Las actividades se seleccionan según edad, experiencia y riesgo. Se priorizan montajes de baja tensión adecuados, componentes apropiados y supervisión.</p>
+        <p>La baja tensión no garantiza por sí sola la seguridad: también se evalúan pilas, piezas pequeñas, materiales, conexiones y posibles calentamientos. La soldadura/desoldadura, cuando proceda, se plantea solo en actividades apropiadas para participantes mayores, con supervisión directa y medidas adecuadas.</p>
+      </div>
+      <div class="reveal">
+        <div class="notice-teal">
+          <strong>Para familias.</strong> No hace falta dominar la materia. Podéis acompañar la curiosidad preguntando qué se ha construido, escuchando la explicación y explorando juntos cómo continuar de forma segura.
+        </div>
+        <div class="card" style="margin-top:20px;">
+          <h3>¿Quieres información?</h3>
+          <p>Cuando abramos plazas o actividades, lo comunicaremos por los canales de contacto.</p>
+          <a class="btn btn-primary btn-small" href={url('/contacto/#jovenes')}>Contacto para familias</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

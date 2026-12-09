@@ -1,0 +1,207 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import { site } from '../i18n/site';
+const lang = 'es';
+---
+<Base title={site.name} description="Inventa y Conecta: educación y creación tecnológica. Electrónica, robótica, IA y programación mediante comprensión, experimentación y proyectos." lang={lang} path="/">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Educación y creación tecnológica</p>
+        <h1>Comprender.<br/>Experimentar.<br/>Crear.</h1>
+        <p class="lead">Acercamos la electrónica, la robótica, la inteligencia artificial y la programación mediante explicaciones claras, experimentación con sentido y proyectos prácticos.</p>
+        <p class="origin">«Comprender cómo funcionan las cosas es el primer paso para imaginar cómo podrían ser.»</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('/jovenes/')}>Línea Jóvenes</a>
+          <a class="btn btn-outline" href={url('/tecnologia/')}>Línea Tecnología</a>
+        </div>
+        <p style="margin-top:18px; font-size:0.9rem; color:#6a7a7d;"><span class="tag tag-prep">En preparación</span> &nbsp;Estamos construyendo la oferta. <a href={url('/contacto/')}>Escríbenos</a> para recibir novedades.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="circuit-canvas" aria-hidden="true">
+          <svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(125,218,213,0.08)" stroke-width="1"/>
+              </pattern>
+              <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="600" height="420" fill="url(#grid)"/>
+            <!-- traces -->
+            <g stroke="#2a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M80 100 H200 V160 H320 V100 H440" class="trace"/>
+              <path d="M80 300 H180 V240 H300 V320 H440 V260" class="trace"/>
+              <path d="M200 160 V240" class="trace"/>
+              <path d="M320 100 V60 H520 V200 H440 V260" class="trace"/>
+              <path d="M180 240 L120 240 V180" class="trace"/>
+            </g>
+            <!-- nodes -->
+            <g fill="#123B46" stroke="#19A7A1" stroke-width="2.5">
+              <circle cx="80" cy="100" r="8"/><circle cx="440" cy="100" r="8"/>
+              <circle cx="80" cy="300" r="8"/><circle cx="440" cy="260" r="8"/>
+              <circle cx="200" cy="160" r="7"/><circle cx="320" cy="100" r="7"/>
+              <circle cx="180" cy="240" r="7"/><circle cx="300" cy="320" r="7"/>
+            </g>
+            <!-- center chip -->
+            <rect x="240" y="170" width="100" height="70" rx="8" fill="#0f3a44" stroke="#19A7A1" stroke-width="2"/>
+            <text x="290" y="200" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#7ddad5" font-weight="700">IDEA</text>
+            <text x="290" y="220" text-anchor="middle" font-family="Sora,sans-serif" font-size="8" fill="#9ac5c3">→ PROYECTO</text>
+            <g stroke="#19A7A1" stroke-width="2"><line x1="240" y1="190" x2="225" y2="190"/><line x1="240" y1="210" x2="225" y2="210"/><line x1="340" y1="190" x2="355" y2="190"/><line x1="340" y1="210" x2="355" y2="210"/></g>
+            <!-- spark -->
+            <g filter="url(#glow)" class="spark">
+              <circle cx="290" cy="205" r="18" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.6"/>
+              <circle cx="290" cy="205" r="4" fill="#F2A541"/>
+            </g>
+            <!-- moving pulses -->
+            <circle r="4" fill="#F2A541" filter="url(#glow)">
+              <animateMotion dur="4s" repeatCount="indefinite" path="M80 100 H200 V160 H320 V100 H440"/>
+            </circle>
+            <circle r="4" fill="#7ddad5" filter="url(#glow)">
+              <animateMotion dur="5s" repeatCount="indefinite" path="M80 300 H180 V240 H300 V320 H440 V260"/>
+            </circle>
+            <circle r="3" fill="#F2A541" filter="url(#glow)">
+              <animateMotion dur="3.5s" repeatCount="indefinite" path="M320 100 V60 H520 V200 H440 V260"/>
+            </circle>
+            <!-- labels -->
+            <text x="80" y="82" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">comprender</text>
+            <text x="290" y="350" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">experimentar</text>
+            <text x="480" y="90" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">crear</text>
+            <!-- decorative resistor -->
+            <g transform="translate(400,290)">
+              <path d="M0 0 L10 0 L15 -10 L25 10 L35 -10 L45 10 L50 0 L60 0" fill="none" stroke="#F2A541" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-badge"><span class="dot"></span> Aprende haciendo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section event-promo" aria-labelledby="event-promo-title">
+    <div class="container">
+      <article class="event-promo-card reveal">
+        <div>
+          <p class="eyebrow">Próximo taller STEM · Nerja</p>
+          <h2 id="event-promo-title">¡Pequeños inventores, grandes ideas!</h2>
+          <p class="lead">El 19 de diciembre de 2026 construiremos luces de Navidad que cambian de color según la luz ambiente, usando una LDR.</p>
+          <p><strong>10:00–13:00 · 8–12 años · 30 €</strong> por participante, material incluido.</p>
+          <p>Academia Aprende Inglés Jugando, Nerja.</p>
+        </div>
+        <div class="actions event-actions">
+          <a class="btn btn-primary" href={url('/jovenes/#taller-stem-nerja')}>Ver detalles e inscribirse</a>
+          <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Dos líneas, una misma filosofía</p>
+      <h2>Aprender tecnología con sentido</h2>
+      <p class="lead">Compartimos nombre, valores y método. Adaptamos el lenguaje, los ejemplos y los proyectos a cada persona.</p>
+      <div class="grid-2" style="margin-top:32px;">
+        <article class="card reveal">
+          <div class="card-icon icon-teal">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <span class="tag tag-prep">En preparación</span>
+          <h3>Inventa y Conecta Jóvenes</h3>
+          <p>Para niños desde 8 años y jóvenes de secundaria y bachillerato. Electrónica, robótica, experimentación científica y proyectos STEM.</p>
+          <ul>
+            <li>Explicaciones cercanas y proyectos prácticos</li>
+            <li>Grupos reducidos (objetivo: 6–8 participantes)</li>
+            <li>Sin conocimientos previos en actividades introductorias</li>
+          </ul>
+          <p style="margin-top:18px;"><a class="btn btn-small btn-outline" href={url('/jovenes/')}>Ver la línea</a></p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon icon-petrol">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 9l2 2 4-4"/></svg>
+          </div>
+          <span class="tag tag-prep">En preparación</span>
+          <h3>Inventa y Conecta Tecnología</h3>
+          <p>Para personas adultas. Inteligencia artificial, programación y tecnología aplicada, con criterio y uso práctico.</p>
+          <ul>
+            <li>Entender la herramienta antes de usarla</li>
+            <li>Objetivos y nivel claros en cada curso</li>
+            <li>Aplicación a trabajo y aprendizaje personal</li>
+          </ul>
+          <p style="margin-top:18px;"><a class="btn btn-small btn-outline" href={url('/tecnologia/')}>Ver la línea</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">Cómo aprendemos</p>
+      <h2>Un método en tres pasos</h2>
+      <p class="lead">El lema no es un adorno: marca la secuencia de cada actividad.</p>
+      <div class="steps" style="margin-top:28px;">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Comprender</h3>
+          <p>Partimos de una pregunta cercana y explicamos los conceptos con claridad, sin atajos vacíos ni tecnicismos sin sentido.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3>Experimentar</h3>
+          <p>Montamos, probamos, medimos y observamos. Un error también enseña cuando se analiza con calma y seguridad.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Crear</h3>
+          <p>Cada persona lleva lo aprendido a una idea propia o a una aplicación real, con acompañamiento y criterio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:center; gap:48px;">
+        <div class="reveal">
+          <p class="eyebrow">Recursos y práctica</p>
+          <h2>Prueba, mide y entiende</h2>
+          <p class="lead">Estamos preparando un espacio con actividades interactivas y recursos descargables para seguir aprendiendo más allá del taller.</p>
+          <p>Ya puedes probar el simulador de pilas en serie y en paralelo: la misma experiencia que ayuda a entender por qué cambia el voltaje.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={url('/recursos/')}>Ir a recursos</a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="code-block" aria-label="Ejemplo de código">
+<span class="cm">// Una idea se convierte en proyecto</span>
+<span class="kw">const</span> proyecto = &#123;
+  pregunta: <span class="st">"¿Qué pasa si conecto en serie?"</span>,
+  pasos: [<span class="st">"comprender"</span>, <span class="st">"experimentar"</span>, <span class="st">"crear"</span>],
+  medir(valor) &#123;
+    <span class="kw">return</span> valor.<span class="fn">observar</span>().<span class="fn">comparar</span>().<span class="fn">aprender</span>();
+  &#125;
+&#125;;
+
+<span class="kw">export</span> <span class="kw">default</span> proyecto;
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="banner reveal">
+        <div>
+          <p class="eyebrow" style="color:#7ddad5;">Contacto</p>
+          <h2>¿Te interesa? Hablemos.</h2>
+          <p>La oferta está en preparación. Si quieres información sobre talleres juveniles o formación tecnológica para adultos, escríbenos y te contactaremos cuando haya novedades.</p>
+        </div>
+        <div class="actions" style="margin-top:0;">
+          <a class="btn btn-primary" href={url('/contacto/')}>Contactar</a>
+          <a class="btn btn-ghost" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

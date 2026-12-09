@@ -1,0 +1,56 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../i18n/site';
+import type { Lang } from '../i18n/site';
+import { url } from '../lib/url';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: Lang;
+  path?: string;
+}
+const { title, description = 'Educación y creación tecnológica: electrónica, robótica, IA y programación.', lang = 'es', path = '/' } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const siteUrl = Astro.site ?? new URL('https://inventa-y-conecta.vercel.app');
+const canonical = new URL(url(path), siteUrl).href;
+const esPath = path.startsWith('/en') ? (path.replace(/^\/en/, '') || '/') : path;
+const enPath = path.startsWith('/en') ? path : `/en${path === '/' ? '/' : path}`;
+const esUrl = new URL(url(esPath), siteUrl).href;
+const enUrl = new URL(url(enPath), siteUrl).href;
+const skipLabel = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#123B46" />
+  <link rel="icon" type="image/svg+xml" href={url('/identidad/favicon.svg')} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="es" href={esUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={esUrl} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>{fullTitle}</title>
+</head>
+<body>
+  <a class="skip" href="#contenido">{skipLabel}</a>
+  <Header lang={lang} path={path} />
+  <main id="contenido">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

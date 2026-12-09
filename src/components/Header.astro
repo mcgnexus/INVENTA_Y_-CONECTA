@@ -1,0 +1,44 @@
+---
+import { site, t } from '../i18n/site';
+import type { Lang } from '../i18n/site';
+import { url } from '../lib/url';
+interface Props { lang?: Lang; path: string; }
+const { lang = 'es', path } = Astro.props;
+const tr = t(lang);
+const prefix = lang === 'en' ? '/en' : '';
+const links = [
+  { href: `${prefix}/`, label: tr.nav.home, id: 'home' },
+  { href: `${prefix}/jovenes/`, label: tr.nav.youth, id: 'youth' },
+  { href: `${prefix}/tecnologia/`, label: tr.nav.adults, id: 'adults' },
+  { href: `${prefix}/recursos/`, label: tr.nav.resources, id: 'resources' },
+  { href: `${prefix}/proyecto/`, label: tr.nav.project, id: 'project' },
+  { href: `${prefix}/contacto/`, label: tr.nav.contact, id: 'contact' },
+];
+function isCurrent(href: string) {
+  const norm = (p:string) => p.endsWith('/') ? p : p + '/';
+  return norm(href) === norm(path) || norm(href) === norm(prefix + path);
+}
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={url(`${prefix}/`)} aria-label={site.name}>
+      <img class="brand-logo" src={url('/identidad/logo-horizontal.svg')} alt={site.name} width="720" height="145" />
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" id="nav-toggle">{lang === 'es' ? 'Menú' : 'Menu'}</button>
+    <nav class="main-nav" id="main-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      {links.map(l => <a href={url(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <div class="lang-switch">
+        <a href={url(lang === 'es' ? path : (path.replace(/^\/en/, '') || '/'))} class:list={{active: lang === 'es'}} lang="es" hreflang="es">ES</a>
+        <a href={url(lang === 'en' ? path : `/en${path === '/' ? '/' : path}`)} class:list={{active: lang === 'en'}} lang="en" hreflang="en">EN</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('nav-toggle');
+  const nav = document.getElementById('main-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

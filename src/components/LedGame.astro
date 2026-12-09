@@ -1,0 +1,208 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEnglish = lang === 'en';
+---
+
+<section class="section led-game-section" aria-labelledby="led-game-title">
+  <div class="container">
+    <article
+      class="card led-game"
+      data-led-game
+      data-state="open"
+      data-closed="false"
+      data-reversed="true"
+      data-resistor="none"
+      data-brightness="0"
+    >
+      <header class="led-game-heading">
+        <p class="eyebrow">{isEnglish ? 'Interactive challenge' : 'Reto interactivo'}</p>
+        <h2 id="led-game-title">{isEnglish ? 'Light up the LED' : 'Enciende el LED'}</h2>
+        <p class="lead">
+          {isEnglish
+            ? 'Build a safe circuit with a 3 V battery, a resistor and an LED. Try, observe and fix it.'
+            : 'Monta un circuito seguro con una pila de 3 V, una resistencia y un LED. Prueba, observa y corrige.'}
+        </p>
+      </header>
+
+      <div class="led-game-layout">
+        <div class="led-circuit-board">
+          <svg class="led-circuit" viewBox="0 0 460 230" role="img"
+            aria-label={isEnglish ? 'Circuit diagram with battery, resistor, LED and switch' : 'Esquema de circuito con pila, resistencia, LED e interruptor'}>
+            <rect x="1" y="1" width="458" height="228" rx="14" fill="#fff" />
+
+            <g class="led-wire" fill="none" stroke="#19A7A1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M55 100V55H130" />
+              <path d="M260 55H365V95" />
+              <path d="M365 124V178H300" />
+              <path d="M240 178H55V114" />
+            </g>
+
+            <g class="led-battery" stroke="#123B46" stroke-linecap="round">
+              <line x1="38" y1="100" x2="72" y2="100" stroke-width="5" />
+              <line x1="46" y1="114" x2="64" y2="114" stroke-width="5" />
+            </g>
+            <text x="78" y="112" class="led-svg-label">{isEnglish ? '3 V' : '3 V'}</text>
+
+            <g class="led-resistor-symbol" fill="none" stroke="#123B46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M130 55H142l10-14 15 28 15-28 15 28 15-28 15 28 10-14H260" />
+            </g>
+            <text class="led-svg-label led-resistor-label-mark" x="195" y="30" text-anchor="middle">R</text>
+            <g class="led-resistor-gap" fill="none" stroke="#8a9a9d" stroke-width="4" stroke-linecap="round">
+              <line x1="146" y1="55" x2="234" y2="55" stroke-dasharray="3 10" />
+            </g>
+            <text class="led-svg-label led-resistor-gap" x="190" y="32" text-anchor="middle">?</text>
+
+            <circle class="led-glow" cx="365" cy="110" r="34" fill="#F2A541" />
+            <g class="led-diode">
+              <path class="led-body" d="M347 95H383L365 122Z" fill="#F7F5EF" stroke="#123B46" stroke-width="4" stroke-linejoin="round" />
+              <line class="led-cathode" x1="347" y1="124" x2="383" y2="124" stroke="#123B46" stroke-width="5" stroke-linecap="round" />
+            </g>
+            <g class="led-rays" fill="none" stroke="#C97B12" stroke-width="4" stroke-linecap="round">
+              <path d="M394 94l11-11M398 110h15M394 126l11 11" />
+            </g>
+            <text x="410" y="160" class="led-svg-label" text-anchor="middle">LED</text>
+
+            <circle cx="240" cy="178" r="5" fill="#123B46" />
+            <circle cx="300" cy="178" r="5" fill="#123B46" />
+            <line class="switch-lever" x1="240" y1="178" x2="292" y2="152" stroke="#123B46" stroke-width="5" stroke-linecap="round" />
+            <text x="270" y="207" text-anchor="middle" class="led-svg-label">{isEnglish ? 'Switch' : 'Interruptor'}</text>
+          </svg>
+          <p class="led-state-readout" data-led-readout aria-live="polite">
+            {isEnglish ? 'The switch is open: the current path is interrupted.' : 'El interruptor está abierto: el camino de la corriente está interrumpido.'}
+          </p>
+        </div>
+
+        <div class="led-game-controls">
+          <div class="led-step">
+            <span class="led-step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>{isEnglish ? 'Close the circuit' : 'Cierra el circuito'}</h3>
+              <button class="btn btn-outline btn-small" type="button" data-led-switch>
+                {isEnglish ? 'Close switch' : 'Cerrar interruptor'}
+              </button>
+            </div>
+          </div>
+          <div class="led-step">
+            <span class="led-step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>{isEnglish ? 'Point the LED the right way' : 'Orienta bien el LED'}</h3>
+              <button class="btn btn-outline btn-small" type="button" data-led-flip>
+                {isEnglish ? 'Flip the LED' : 'Girar el LED'}
+              </button>
+            </div>
+          </div>
+          <div class="led-step">
+            <span class="led-step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>{isEnglish ? 'Choose a resistor' : 'Elige una resistencia'}</h3>
+              <label class="led-resistor-label" for={`led-resistor-${lang}`}>
+                {isEnglish ? 'Resistance value' : 'Valor de resistencia'}
+              </label>
+              <select id={`led-resistor-${lang}`} data-led-resistor>
+                <option value="">{isEnglish ? 'Choose one' : 'Elige una'}</option>
+                <option value="220">220 Ω</option>
+                <option value="330">330 Ω</option>
+                <option value="1000">1 kΩ</option>
+              </select>
+            </div>
+          </div>
+          <p class="led-hint" data-led-hint>
+            {isEnglish
+              ? 'Hint: the LED has a long leg (+) and a short leg (−).'
+              : 'Pista: el LED tiene una pata larga (+) y una corta (−).'}
+          </p>
+          <button class="btn btn-primary btn-small" type="button" data-led-reset>
+            {isEnglish ? 'Start again' : 'Empezar de nuevo'}
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { describeLedCircuit } from '../scripts/led-game.js';
+
+  document.querySelectorAll<HTMLElement>('[data-led-game]').forEach((game) => {
+    const isEnglish = document.documentElement.lang === 'en';
+    const switchButton = game.querySelector<HTMLButtonElement>('[data-led-switch]')!;
+    const flipButton = game.querySelector<HTMLButtonElement>('[data-led-flip]')!;
+    const resistorSelect = game.querySelector<HTMLSelectElement>('[data-led-resistor]')!;
+    const resetButton = game.querySelector<HTMLButtonElement>('[data-led-reset]')!;
+    const readout = game.querySelector<HTMLElement>('[data-led-readout]')!;
+    const hint = game.querySelector<HTMLElement>('[data-led-hint]')!;
+    const startingHint = hint.textContent || '';
+    const state = { closed: false, ledForward: false, resistorOhms: null as number | null };
+
+    function render() {
+      const view = describeLedCircuit(state);
+      game.dataset.state = view.status;
+      game.dataset.closed = String(view.closed);
+      game.dataset.reversed = String(view.reversed);
+      game.dataset.resistor = state.resistorOhms ? String(state.resistorOhms) : 'none';
+      game.dataset.brightness = String(view.brightness);
+
+      switchButton.textContent = state.closed
+        ? (isEnglish ? 'Open switch' : 'Abrir interruptor')
+        : (isEnglish ? 'Close switch' : 'Cerrar interruptor');
+      flipButton.textContent = state.ledForward
+        ? (isEnglish ? 'Flip the LED back' : 'Volver a girar el LED')
+        : (isEnglish ? 'Flip the LED' : 'Girar el LED');
+
+      const messages: Record<string, string> = isEnglish
+        ? {
+            open: 'The switch is open: the current path is interrupted.',
+            reversed: 'The circuit is closed, but the LED is backwards. Flip it so current can pass.',
+            resistor: 'The LED is facing the right way. The resistor is still missing: choose one to limit the current.',
+            lit: 'It works! The LED lights when the path is closed, its polarity is right and a resistor limits the current.',
+          }
+        : {
+            open: 'El interruptor está abierto: el camino de la corriente está interrumpido.',
+            reversed: 'El circuito está cerrado, pero el LED está al revés. Gíralo para que pueda pasar la corriente.',
+            resistor: 'El LED está bien orientado. Todavía falta la resistencia: elige una para limitar la corriente.',
+            lit: '¡Lo has conseguido! El LED se enciende cuando el circuito está cerrado, la polaridad es correcta y una resistencia limita la corriente.',
+          };
+      readout.textContent = messages[view.status];
+
+      const brightnessNotes: Record<string, string> = isEnglish
+        ? {
+            high: 'You chose 220 Ω: plenty of current, so the LED shines brightly.',
+            medium: 'You chose 330 Ω: a safe current, so the LED shines clearly.',
+            low: 'You chose 1 kΩ: less current, so the LED shines dimly.',
+          }
+        : {
+            high: 'Has elegido 220 Ω: pasa bastante corriente y el LED brilla mucho.',
+            medium: 'Has elegido 330 Ω: la corriente es segura y el LED brilla con claridad.',
+            low: 'Has elegido 1 kΩ: pasa menos corriente y el LED brilla poco.',
+          };
+      hint.textContent = view.brightness ? brightnessNotes[view.brightness] : startingHint;
+    }
+
+    switchButton.addEventListener('click', () => {
+      state.closed = !state.closed;
+      render();
+    });
+    flipButton.addEventListener('click', () => {
+      state.ledForward = !state.ledForward;
+      render();
+    });
+    resistorSelect.addEventListener('change', () => {
+      state.resistorOhms = resistorSelect.value ? Number(resistorSelect.value) : null;
+      render();
+    });
+    resetButton.addEventListener('click', () => {
+      state.closed = false;
+      state.ledForward = false;
+      state.resistorOhms = null;
+      resistorSelect.value = '';
+      render();
+      switchButton.focus();
+    });
+
+    render();
+  });
+</script>

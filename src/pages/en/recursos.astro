@@ -1,0 +1,178 @@
+---
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Resources" description="Inventa y Conecta resources and interactive simulator: experiment with circuits and learn." lang="en" path="/en/recursos/">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Resources</p>
+      <p class="eyebrow">Learn by doing</p>
+      <h1>Resources</h1>
+      <p class="lead">Interactive activities and materials to experiment. Practice works without an account; with an account (coming soon) you will be able to save progress and access more features.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sim-wrap reveal">
+        <div class="sim-header">
+          <div>
+            <p class="eyebrow" style="margin-bottom:8px;">Interactive simulator</p>
+            <h2 style="margin-bottom:6px;">Batteries in series and parallel</h2>
+            <p style="margin:0; color:#5a6a6e; max-width:680px;">Change the connection and see what happens to total voltage. It's the same idea you discover by measuring in a workshop.</p>
+          </div>
+          <span class="tag tag-ok">Works without account</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-panel">
+            <h3>1. Choose the connection</h3>
+            <div class="mode-btns" role="group" aria-label="Connection type">
+              <button class="mode-btn active" data-mode="serie" id="btn-serie" aria-pressed="true">Series</button>
+              <button class="mode-btn" data-mode="paralelo" id="btn-paralelo" aria-pressed="false">Parallel</button>
+            </div>
+            <h3>2. Connected batteries</h3>
+            <div class="battery-row" id="battery-row">
+              <div class="battery" id="bat1"><div class="battery-fill"></div><div class="battery-label">1.5 V</div></div>
+              <div class="battery" id="bat2"><div class="battery-fill"></div><div class="battery-label">1.5 V</div></div>
+              <div class="battery off" id="bat3"><div class="battery-fill"></div><div class="battery-label">1.5 V</div></div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <label for="bat-count" style="font-weight:600; font-size:0.9rem; color:var(--petroleo);">Number of batteries:</label>
+              <select id="bat-count" style="padding:8px 12px; border-radius:8px; border:1px solid #cfdadb; font:inherit;">
+                <option value="1">1 battery</option>
+                <option value="2" selected>2 batteries</option>
+                <option value="3">3 batteries</option>
+              </select>
+            </div>
+            <div class="wire-diagram" id="diagram" aria-label="Connection diagram"></div>
+          </div>
+          <div class="sim-panel">
+            <h3>3. Measure and understand</h3>
+            <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+              <div class="voltmeter" aria-live="polite">
+                <div class="reading" id="volt-reading">3.0</div>
+                <div class="unit">volts (V)</div>
+                <div class="vlabel">Voltmeter</div>
+              </div>
+              <div style="flex:1; min-width:200px;">
+                <div class="sim-readout">
+                  <p class="formula" id="formula">V total = 1.5 V + 1.5 V = 3.0 V</p>
+                  <p id="explain">In <strong>series</strong> voltages add up: more electrical "push". Capacity (duration) stays the same as one battery.</p>
+                </div>
+              </div>
+            </div>
+            <div class="notice-teal" style="margin-top:22px;">
+              <strong>Try this:</strong> switch from 2 to 3 batteries in series and watch the voltmeter. Then switch to parallel: voltage goes back to 1.5 V, but available energy lasts longer.
+            </div>
+            <div class="account-note">
+              <strong>With an account (coming soon):</strong> you will be able to save experiments, see more simulators and track progress. Account access will be connected later (Neon) and will only ask for necessary data.
+              <div style="margin-top:10px;">
+                <button class="btn btn-small btn-outline" id="btn-save" type="button">Save experiment (account required)</button>
+                <span id="save-msg" style="display:none; margin-left:10px; font-size:0.85rem; color:#9a5c0a;">Accounts will be available soon.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">Materials</p>
+      <h2>Downloads</h2>
+      <p class="lead">Sheets and guides to reinforce learning. We will publish materials here.</p>
+      <div class="grid-3" style="margin-top:24px;">
+        <article class="card reveal"><span class="tag tag-prep">Coming soon</span><h3>Sheet: Series vs. parallel</h3><p>Visual summary with the diagram and voltage calculation rule. Ideal to review after the simulator.</p><p style="color:#6a7a7d; font-size:0.9rem;">Format: printable PDF.</p></article>
+        <article class="card reveal"><span class="tag tag-prep">Coming soon</span><h3>Guide: My first circuit</h3><p>Basic components, safety and a first step-by-step build.</p><p style="color:#6a7a7d; font-size:0.9rem;">Format: printable PDF.</p></article>
+        <article class="card reveal"><span class="tag tag-prep">Coming soon</span><h3>Project template</h3><p>A sheet to plan an idea: question, materials, steps and what I learned.</p><p style="color:#6a7a7d; font-size:0.9rem;">Format: printable PDF.</p></article>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+  const countSel = document.getElementById('bat-count') as HTMLSelectElement;
+  const reading = document.getElementById('volt-reading')!;
+  const formula = document.getElementById('formula')!;
+  const explain = document.getElementById('explain')!;
+  const diagram = document.getElementById('diagram')!;
+  const bats = [document.getElementById('bat1')!, document.getElementById('bat2')!, document.getElementById('bat3')!];
+  const saveBtn = document.getElementById('btn-save');
+  const saveMsg = document.getElementById('save-msg');
+  let mode = 'serie';
+  function render() {
+    const n = parseInt(countSel.value, 10);
+    bats.forEach((b, i) => b.classList.toggle('off', i >= n));
+    const v = mode === 'serie' ? (1.5 * n) : 1.5;
+    reading.textContent = v.toFixed(1);
+    if (mode === 'serie') {
+      const parts = Array(n).fill('1.5 V').join(' + ');
+      formula.textContent = `V total = ${parts} = ${v.toFixed(1)} V`;
+      explain.innerHTML = `In <strong>series</strong> voltages add up: more electrical "push". Capacity (duration) stays the same as one battery.`;
+      diagram.innerHTML = seriesSvg(n);
+    } else {
+      formula.textContent = `V total = 1.5 V (batteries in parallel: ${n})`;
+      explain.innerHTML = `In <strong>parallel</strong> voltage stays the same (1.5 V), but capacity adds up: available energy lasts longer.`;
+      diagram.innerHTML = parallelSvg(n);
+    }
+  }
+  function seriesSvg(n:number){
+    const w=420,h=160;
+    const yTop=60, yBot=130, xL=40, xR=380;
+    const vY=95, vR=14;
+    const cellGap=90, x0=80;
+    let cells='';
+    let prev=xL;
+    for(let i=0;i<n;i++){
+      const x=x0+i*cellGap;
+      cells+=`<line x1="${prev}" y1="${yTop}" x2="${x}" y2="${yTop}" stroke="#19A7A1" stroke-width="2.5"/>`;
+      cells+=`<line x1="${x}" y1="${yTop-18}" x2="${x}" y2="${yTop+18}" stroke="#123B46" stroke-width="3"/>`;
+      cells+=`<line x1="${x+10}" y1="${yTop-9}" x2="${x+10}" y2="${yTop+9}" stroke="#123B46" stroke-width="5"/>`;
+      cells+=`<text x="${x+5}" y="${yTop+36}" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#556">1.5V</text>`;
+      prev=x+10;
+    }
+    const lastX=prev;
+    return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+      <text x="10" y="20" font-family="Sora,sans-serif" font-size="12" fill="#123B46" font-weight="700">Series</text>
+      <line x1="${xL}" y1="${yTop}" x2="${xL}" y2="${vY-vR}" stroke="#19A7A1" stroke-width="2.5"/>
+      <line x1="${xL}" y1="${vY+vR}" x2="${xL}" y2="${yBot}" stroke="#19A7A1" stroke-width="2.5"/>
+      ${cells}
+      <line x1="${lastX}" y1="${yTop}" x2="${xR}" y2="${yTop}" stroke="#19A7A1" stroke-width="2.5"/>
+      <line x1="${xR}" y1="${yTop}" x2="${xR}" y2="${yBot}" stroke="#19A7A1" stroke-width="2.5"/>
+      <line x1="${xR}" y1="${yBot}" x2="${xL}" y2="${yBot}" stroke="#19A7A1" stroke-width="2.5"/>
+      <circle cx="${xL}" cy="${vY}" r="${vR}" fill="#fff" stroke="#F2A541" stroke-width="2"/>
+      <text x="${xL}" y="${vY+4}" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#123B46" font-weight="700">V</text>
+    </svg>`;
+  }
+  function parallelSvg(n:number){
+    const w=420,h=190; const cells = Array.from({length:n},(_,i)=>`<g transform="translate(${80+i*90},40)">
+      <line x1="0" y1="0" x2="0" y2="50" stroke="#556" stroke-width="2"/>
+      <line x1="-18" y1="15" x2="18" y2="15" stroke="#123B46" stroke-width="3"/>
+      <line x1="-10" y1="28" x2="10" y2="28" stroke="#123B46" stroke-width="5"/>
+      <text x="0" y="-8" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#556">1.5V</text>
+    </g>`).join('');
+    const endX = 80 + (n-1)*90;
+    const rails = Array.from({length:n},(_,i)=>{ const x=80+i*90; return `<line x1="${x}" y1="40" x2="${x}" y2="20" stroke="#19A7A1" stroke-width="2"/><line x1="${x}" y1="90" x2="${x}" y2="150" stroke="#19A7A1" stroke-width="2"/>`; }).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+      <text x="10" y="18" font-family="Sora,sans-serif" font-size="12" fill="#123B46" font-weight="700">Parallel</text>
+      <line x1="30" y1="20" x2="${endX}" y2="20" stroke="#19A7A1" stroke-width="2.5"/>
+      <line x1="30" y1="150" x2="${endX}" y2="150" stroke="#19A7A1" stroke-width="2.5"/>
+      ${rails}${cells}
+      <line x1="30" y1="20" x2="30" y2="70" stroke="#19A7A1" stroke-width="2.5"/>
+      <line x1="30" y1="100" x2="30" y2="150" stroke="#19A7A1" stroke-width="2.5"/>
+      <circle cx="30" cy="85" r="14" fill="#fff" stroke="#F2A541" stroke-width="2"/>
+      <text x="30" y="89" text-anchor="middle" font-family="Sora,sans-serif" font-size="11" fill="#123B46" font-weight="700">V</text>
+    </svg>`;
+  }
+  modeBtns.forEach(btn => btn.addEventListener('click', () => {
+    modeBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed','true');
+    mode = (btn as HTMLElement).dataset.mode || 'serie';
+    render();
+  }));
+  countSel.addEventListener('change', render);
+  saveBtn?.addEventListener('click', () => { if(saveMsg) saveMsg.style.display='inline'; });
+  render();
+</script>

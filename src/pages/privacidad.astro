@@ -1,0 +1,53 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import { site } from '../i18n/site';
+---
+<Base title="Privacidad" description="Información de privacidad de Inventa y Conecta." lang="es" path="/privacidad/">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Privacidad</p>
+      <p class="eyebrow">Legal</p>
+      <h1>Privacidad</h1>
+      <p class="lead">Información básica sobre el tratamiento de datos en esta web, conforme al enfoque del proyecto: datos mínimos y finalidad clara.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="card reveal">
+        <h2>Resumen</h2>
+        <ul>
+          <li>Esta web no recoge datos personales mediante formularios propios ni exige crear cuenta para usar los recursos abiertos.</li>
+          <li>Si nos escribes por correo o WhatsApp, usaremos tus datos solo para responder a tu consulta.</li>
+          <li>No vendemos datos ni los cedemos con fines publicitarios.</li>
+          <li>Las actividades y recursos para menores se plantean sin solicitar datos personales innecesarios.</li>
+        </ul>
+      </div>
+
+      <div class="reveal" style="margin-top:28px;">
+        <h2>Responsable</h2>
+        <p><strong>Inventa y Conecta</strong> (proyecto de Manuel Carrasco). Contacto: <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.phoneHref}>{site.phoneDisplay}</a>.</p>
+
+        <h2>Datos que pueden tratarse</h2>
+        <p>Solo los que nos facilites voluntariamente al contactar (por ejemplo nombre, email, teléfono y el contenido de tu consulta). Los canales (correo/WhatsApp) tienen sus propias políticas.</p>
+
+        <h2>Finalidad y base</h2>
+        <p>Responder a solicitudes de información sobre talleres juveniles o formación para adultos, y gestionar comunicaciones relacionadas. Base: tu solicitud/interés al contactar.</p>
+
+        <h2>Conservación</h2>
+        <p>El tiempo necesario para atender la consulta y, en su caso, mantener el contacto que hayas solicitado sobre la actividad. Puedes pedir la eliminación escribiendo al correo de contacto.</p>
+
+        <h2>Tus derechos</h2>
+        <p>Puedes solicitar acceso, rectificación, supresión, oposición, limitación y portabilidad cuando proceda, escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+        <h2>Cookies y servicios de terceros</h2>
+        <p>Esta versión no utiliza cookies propias de seguimiento ni analítica. Se cargan fuentes tipográficas desde Google Fonts para la presentación visual; este servicio puede recibir datos técnicos (como la IP) según su propia política. Las utilidades con cuenta (cuando se activen) usarán autenticación/datos mínimos y se documentarán aquí antes de su puesta en marcha.</p>
+
+        <div class="notice" style="margin-top:24px;">
+          <strong>Nota.</strong> Este texto es informativo y provisional, acorde a la fase de preparación del proyecto. Se revisará y ampliará antes de publicar funcionalidades que recojan datos personales o usen servicios adicionales.
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

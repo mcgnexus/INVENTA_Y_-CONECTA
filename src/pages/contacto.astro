@@ -1,0 +1,58 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import { site } from '../i18n/site';
+const mailJovenes = `mailto:${site.email}?subject=${encodeURIComponent('Información talleres jóvenes - Inventa y Conecta')}&body=${encodeURIComponent('Hola,\n\nMe gustaría recibir información sobre los talleres para jóvenes (electrónica, robótica y STEM).\n\nNombre:\nEdad del participante (opcional):\nConsulta:\n')}`;
+const mailAdultos = `mailto:${site.email}?subject=${encodeURIComponent('Información formación adultos - Inventa y Conecta')}&body=${encodeURIComponent('Hola,\n\nMe gustaría recibir información sobre la formación para adultos (IA, programación y tecnología aplicada).\n\nNombre:\nTema de interés:\nConsulta:\n')}`;
+const mailGeneral = `mailto:${site.email}?subject=${encodeURIComponent('Contacto - Inventa y Conecta')}`;
+---
+<Base title="Contacto" description="Contacta con Inventa y Conecta: información para talleres jóvenes y formación tecnológica para adultos." lang="es" path="/contacto/">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Contacto</p>
+      <p class="eyebrow">Contacto</p>
+      <h1>Hablemos</h1>
+      <p class="lead">La oferta está en preparación. Escríbenos y te avisaremos cuando haya novedades. Hay canales diferenciados según lo que busques.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <article class="contact-card reveal" id="jovenes">
+          <span class="pill pill-youth">Jóvenes · Familias · Centros</span>
+          <h3 style="margin-top:14px;">Talleres de electrónica, robótica y STEM</h3>
+          <p class="desc">Para niños desde 8 años, jóvenes, familias y espacios educativos interesados en talleres.</p>
+          <div class="contact-line"><span class="label">Correo</span><span><a href={mailJovenes}>{site.email}</a></span></div>
+          <div class="contact-line"><span class="label">Teléfono</span><span><a href={site.phoneHref}>{site.phoneDisplay}</a></span></div>
+          <div class="contact-line"><span class="label">WhatsApp</span><span><a href={site.whatsappHref} target="_blank" rel="noopener">Abrir WhatsApp</a></span></div>
+          <div class="actions" style="margin-top:20px;">
+            <a class="btn btn-primary btn-small" href={mailJovenes}>Escribir sobre talleres jóvenes</a>
+          </div>
+        </article>
+
+        <article class="contact-card reveal" id="adultos">
+          <span class="pill pill-adult">Adultos · Formación</span>
+          <h3 style="margin-top:14px;">IA, programación y tecnología aplicada</h3>
+          <p class="desc">Para personas adultas que quieren formarse o aplicar tecnología en su trabajo o aprendizaje personal.</p>
+          <div class="contact-line"><span class="label">Correo</span><span><a href={mailAdultos}>{site.email}</a></span></div>
+          <div class="contact-line"><span class="label">Teléfono</span><span><a href={site.phoneHref}>{site.phoneDisplay}</a></span></div>
+          <div class="contact-line"><span class="label">WhatsApp</span><span><a href={site.whatsappHref} target="_blank" rel="noopener">Abrir WhatsApp</a></span></div>
+          <div class="actions" style="margin-top:20px;">
+            <a class="btn btn-outline btn-small" href={mailAdultos}>Escribir sobre formación adultos</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice" style="margin-top:28px;">
+        <strong>Taller confirmado:</strong> el taller STEM de Nerja se celebra el 19 de diciembre de 2026. La programación general de actividades sigue en preparación. Para información e inscripciones, llama al <a href={site.phoneHref}>{site.phoneDisplay}</a> o escríbenos por <a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>. Los datos que nos envíes por correo o WhatsApp se usarán solo para responder a tu consulta (ver <a href={url('/privacidad/')}>Privacidad</a>).
+      </div>
+
+      <div class="card reveal" style="margin-top:28px; max-width:720px;">
+        <h3>Contacto general</h3>
+        <p>Para alianzas con academias/espacios educativos, prensa u otras consultas.</p>
+        <p><a href={mailGeneral}>{site.email}</a> · <a href={site.phoneHref}>{site.phoneDisplay}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
