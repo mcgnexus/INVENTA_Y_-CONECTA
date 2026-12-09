@@ -26,3 +26,33 @@ export function ledCurrentMa(supplyV, forwardV, resistance) {
   if (!resistance || resistance <= 0) return 0;
   return Math.max(0, ((supplyV - forwardV) / resistance) * 1000);
 }
+
+export const SUPPLY_VOLTAGE = 5;
+export const REFERENCE_RESISTANCE = 220;
+export const FORWARD_VOLTAGE = { r: 1.8, g: 2.2, b: 3.0 };
+
+export function channelCurrentMa(channel, resistance) {
+  return ledCurrentMa(SUPPLY_VOLTAGE, FORWARD_VOLTAGE[channel], resistance);
+}
+
+export function mixFromCircuit(channels, resistors) {
+  const keys = ['r', 'g', 'b'];
+  const effective = { r: 0, g: 0, b: 0 };
+  keys.forEach((key) => {
+    effective[key] = (channels[key] / 255) * channelCurrentMa(key, resistors[key]);
+  });
+  const peak = Math.max(effective.r, effective.g, effective.b);
+  const normalized = { r: 0, g: 0, b: 0 };
+  if (peak > 0) {
+    keys.forEach((key) => {
+      normalized[key] = Math.round((effective[key] / peak) * 255);
+    });
+  }
+  const reference = Math.max(...keys.map((key) => channelCurrentMa(key, REFERENCE_RESISTANCE)));
+  return {
+    normalized,
+    effective,
+    brightness: Math.min(1, peak / reference),
+    reference,
+  };
+}

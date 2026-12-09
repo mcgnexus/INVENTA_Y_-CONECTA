@@ -1,16 +1,20 @@
 ---
+import { channelCurrentMa } from '../scripts/rgb-game.js';
+
 interface Props {
   lang?: 'es' | 'en';
 }
 
 const { lang = 'es' } = Astro.props;
 const isEnglish = lang === 'en';
+const formatCurrent = (channel: 'r' | 'g' | 'b') =>
+  `${channelCurrentMa(channel, 330).toFixed(1).replace('.', isEnglish ? '.' : ',')} mA`;
 
 const copy = isEnglish
   ? {
       eyebrow: 'Interactive challenge',
       title: 'Mix the LED colour',
-      lead: 'Inside an RGB LED there are three lights: red, green and blue. Change their intensity and watch how the colour appears.',
+      lead: 'Inside an RGB LED there are three lights: red, green and blue. Change their intensity and resistance, and watch how the colour appears.',
       target: 'Target colour',
       progress: (n: number) => `Colour ${n} of 3`,
       red: 'Red',
@@ -20,13 +24,13 @@ const copy = isEnglish
       next: 'Another colour',
       exact: 'Each channel goes from 0 (off) to 255 (full power). The three together make the light you see.',
       resistors: 'Resistors (one per colour)',
-      resistorsHint: 'They protect each LED by limiting the current.',
+      resistorsHint: 'They change each colour’s current and its weight in the mix.',
       tooLow: '100 Ω lets too much current through: the LED can overheat. Use 220 Ω or more.',
     }
   : {
       eyebrow: 'Reto interactivo',
       title: 'Mezcla el color del LED',
-      lead: 'Dentro de un LED RGB hay tres luces: roja, verde y azul. Cambia su intensidad y mira cómo aparece el color.',
+      lead: 'Dentro de un LED RGB hay tres luces: roja, verde y azul. Cambia su intensidad y su resistencia, y mira cómo aparece el color.',
       target: 'Color objetivo',
       progress: (n: number) => `Color ${n} de 3`,
       red: 'Rojo',
@@ -36,7 +40,7 @@ const copy = isEnglish
       next: 'Otro color',
       exact: 'Cada canal va de 0 (apagado) a 255 (máxima intensidad). Los tres juntos forman la luz que ves.',
       resistors: 'Resistencias (una por color)',
-      resistorsHint: 'Protegen cada LED limitando la corriente.',
+      resistorsHint: 'Cambian la corriente de cada color y su peso en la mezcla.',
       tooLow: '100 Ω deja pasar demasiada corriente: el LED puede calentarse. Usa 220 Ω o más.',
     };
 
@@ -83,8 +87,8 @@ const targets = isEnglish
           <div class="rgb-circuit">
             <svg viewBox="0 0 520 300" role="img"
               aria-label={isEnglish
-                ? 'RGB LED circuit: battery, three resistors and an RGB LED with a common cathode'
-                : 'Circuito de un LED RGB: pila, tres resistencias y un LED RGB con cátodo común'}>
+                ? 'RGB LED circuit: 5 V battery, three resistors and an RGB LED with a common cathode'
+                : 'Circuito de un LED RGB: pila de 5 V, tres resistencias y un LED RGB con cátodo común'}>
               <defs>
                 <radialGradient id="rgb-lens" cx="50%" cy="45%" r="65%">
                   <stop offset="0" data-rgb-lens-center stop-color="#000000" stop-opacity="0.95" />
@@ -103,7 +107,7 @@ const targets = isEnglish
                 <line x1="30" y1="140" x2="60" y2="140" stroke-width="4" />
                 <line x1="37" y1="154" x2="53" y2="154" stroke-width="4" />
               </g>
-              <text x="8" y="149" class="rgb-label">3 V</text>
+              <text x="8" y="149" class="rgb-label">5 V</text>
 
               <!-- LED package -->
               <rect x="350" y="80" width="140" height="140" rx="16" fill="url(#rgb-lens)" stroke="#19A7A1" stroke-width="2" />
@@ -157,6 +161,7 @@ const targets = isEnglish
             </svg>
           </div>
           <p class="rgb-hex" data-rgb-hex>#000000</p>
+          <p class="rgb-brightness" data-rgb-brightness>{isEnglish ? 'Brightness' : 'Brillo'} 0 %</p>
           <p class="rgb-progress" data-rgb-progress></p>
         </div>
 
@@ -195,7 +200,7 @@ const targets = isEnglish
                   <option value="330" selected>330 Ω</option>
                   <option value="1000">1 kΩ</option>
                 </select>
-                <output for={`rgb-res-${channel.key}-${lang}`} data-rgb-current={channel.key}>3,0 mA</output>
+                <output for={`rgb-res-${channel.key}-${lang}`} data-rgb-current={channel.key}>{formatCurrent(channel.key)}</output>
               </div>
             ))}
             <p class="rgb-warning" data-rgb-warning hidden>{copy.tooLow}</p>
@@ -216,7 +221,7 @@ const targets = isEnglish
 </section>
 
 <script>
-  import { toHex, channelFeedback, isMatch, ledCurrentMa } from '../scripts/rgb-game.js';
+  import { toHex, channelFeedback, isMatch, channelCurrentMa, mixFromCircuit } from '../scripts/rgb-game.js';
 
   document.querySelectorAll<HTMLElement>('[data-rgb-game]').forEach((game) => {
     const isEnglish = game.dataset.lang === 'en';
@@ -256,6 +261,7 @@ const targets = isEnglish
     };
     const warning = game.querySelector<HTMLElement>('[data-rgb-warning]')!;
     const hexLabel = game.querySelector<HTMLElement>('[data-rgb-hex]')!;
+    const brightnessLabel = game.querySelector<HTMLElement>('[data-rgb-brightness]')!;
     const progress = game.querySelector<HTMLElement>('[data-rgb-progress]')!;
     const feedback = game.querySelector<HTMLElement>('[data-rgb-feedback]')!;
     const checkButton = game.querySelector<HTMLButtonElement>('[data-rgb-check]')!;
@@ -274,27 +280,40 @@ const targets = isEnglish
       b: Number(sliders.b.value),
     });
 
+    const resistances = () => ({
+      r: Number(resistors.r.value),
+      g: Number(resistors.g.value),
+      b: Number(resistors.b.value),
+    });
+
+    const mixNow = () => mixFromCircuit(current(), resistances());
+
     function render() {
       const colour = current();
+      const mix = mixNow();
       const target = targets[index];
-      const hex = toHex(colour);
-      lensStops.forEach((stop) => stop.setAttribute('stop-color', hex));
+      const hex = toHex(mix.normalized);
+      lensStops.forEach((stop, position) => {
+        stop.setAttribute('stop-color', hex);
+        stop.setAttribute('stop-opacity', String((position === 0 ? 0.95 : 0.7) * mix.brightness));
+      });
       (Object.keys(branches) as Array<keyof typeof branches>).forEach((key) => {
-        const level = 0.18 + 0.82 * (colour[key] / 255);
+        const level = 0.18 + 0.82 * Math.min(1, mix.effective[key] / mix.reference);
         branches[key].style.opacity = String(level);
         chips[key].style.opacity = String(level);
       });
       let tooLow = false;
       (Object.keys(resistors) as Array<keyof typeof resistors>).forEach((key) => {
         const ohms = Number(resistors[key].value);
-        const current = ledCurrentMa(3, 2, ohms);
-        currents[key].textContent = `${current.toFixed(1).replace('.', isEnglish ? '.' : ',')} mA`;
+        const channelCurrent = channelCurrentMa(key, ohms);
+        currents[key].textContent = `${channelCurrent.toFixed(1).replace('.', isEnglish ? '.' : ',')} mA`;
         const row = game.querySelector<HTMLElement>(`[data-rgb-resistor-row="${key}"]`);
         row?.classList.toggle('is-warning', ohms <= 100);
         if (ohms <= 100) tooLow = true;
       });
       warning.hidden = !tooLow;
       hexLabel.textContent = hex;
+      brightnessLabel.textContent = `${isEnglish ? 'Brightness' : 'Brillo'} ${Math.round(mix.brightness * 100)} %`;
       (Object.keys(values) as Array<keyof typeof values>).forEach((key) => {
         values[key].textContent = String(colour[key]);
       });
@@ -305,15 +324,15 @@ const targets = isEnglish
     }
 
     function check() {
-      const colour = current();
+      const mix = mixNow();
       const target = targets[index];
-      if (isMatch(target, colour)) {
+      if (isMatch(target, mix.normalized)) {
         feedback.textContent = isEnglish
-          ? `You got it! ${colour.r}, ${colour.g} and ${colour.b} make ${target.name.toLowerCase()}.`
-          : `¡Lo has conseguido! ${colour.r}, ${colour.g} y ${colour.b} forman ${target.name.toLowerCase()}.`;
+          ? `You got it! ${mix.normalized.r}, ${mix.normalized.g} and ${mix.normalized.b} make ${target.name.toLowerCase()}.`
+          : `¡Lo has conseguido! ${mix.normalized.r}, ${mix.normalized.g} y ${mix.normalized.b} forman ${target.name.toLowerCase()}.`;
         return;
       }
-      const pending = channelFeedback(target, colour).filter((channel) => channel.status !== 'ok');
+      const pending = channelFeedback(target, mix.normalized).filter((channel) => channel.status !== 'ok');
       const parts = pending.slice(0, 2).map((channel) =>
         `${channel.status === 'low' ? labels.low : labels.high} ${channelNames[channel.key as 'r' | 'g' | 'b']}`
       );
@@ -321,20 +340,26 @@ const targets = isEnglish
       feedback.textContent = isEnglish ? `Almost: ${detail}.` : `Casi: ${detail}.`;
     }
 
-    Object.values(sliders).forEach((slider) => slider.addEventListener('input', render));
-    Object.values(resistors).forEach((select) => select.addEventListener('change', render));
+    const neutralFeedback = isEnglish
+      ? 'Change the three channels and their resistors until the LED matches the target colour.'
+      : 'Cambia los tres canales y sus resistencias hasta que el LED coincida con el color objetivo.';
+
+    Object.values(sliders).forEach((slider) => slider.addEventListener('input', () => {
+      feedback.textContent = neutralFeedback;
+      render();
+    }));
+    Object.values(resistors).forEach((select) => select.addEventListener('change', () => {
+      feedback.textContent = neutralFeedback;
+      render();
+    }));
     checkButton.addEventListener('click', check);
     nextButton.addEventListener('click', () => {
       index = (index + 1) % targets.length;
       render();
-      feedback.textContent = isEnglish
-        ? 'Change the three channels until the LED matches the target colour.'
-        : 'Cambia los tres canales hasta que el LED coincida con el color objetivo.';
+      feedback.textContent = neutralFeedback;
     });
 
     render();
-    feedback.textContent = isEnglish
-      ? 'Change the three channels until the LED matches the target colour.'
-      : 'Cambia los tres canales hasta que el LED coincida con el color objetivo.';
+    feedback.textContent = neutralFeedback;
   });
 </script>
