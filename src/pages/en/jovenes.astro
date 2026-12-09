@@ -2,6 +2,7 @@
 import { url } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import LedGame from '../../components/LedGame.astro';
+import RgbGame from '../../components/RgbGame.astro';
 import { site } from '../../i18n/site';
 ---
 <Base title="Youth" description="Inventa y Conecta Youth: electronics, robotics and STEM projects for children from age 8 and young people." lang="en" path="/en/jovenes/">
@@ -18,20 +19,20 @@ import { site } from '../../i18n/site';
     <div class="container">
       <article class="card event-details reveal">
         <div class="event-details-heading">
-          <p class="eyebrow">Special workshop Â· Nerja</p>
+          <p class="eyebrow">Special workshop · Nerja</p>
           <h2 id="workshop-title">Little inventors, big ideas!</h2>
-          <p class="lead">Weâ€™ll build Christmas lights that change color according to ambient light using an LDR (photoresistor).</p>
+          <p class="lead">We’ll build Christmas lights that change color according to ambient light using an LDR (photoresistor).</p>
         </div>
         <dl class="event-facts">
           <div><dt>Date</dt><dd>Saturday, December 19, 2026</dd></div>
-          <div><dt>Time</dt><dd>10:00â€“13:00</dd></div>
-          <div><dt>Venue</dt><dd>Academia Aprende InglÃ©s Jugando, Nerja</dd></div>
-          <div><dt>Age</dt><dd>Children aged 8â€“12</dd></div>
-          <div><dt>Price</dt><dd>â‚¬30 per participant, materials included</dd></div>
-          <div><dt>Instructor</dt><dd>Manuel Carrasco GarcÃ­a</dd></div>
+          <div><dt>Time</dt><dd>10:00–13:00</dd></div>
+          <div><dt>Venue</dt><dd>Academia Aprende Inglés Jugando, Nerja</dd></div>
+          <div><dt>Age</dt><dd>Children aged 8–12</dd></div>
+          <div><dt>Price</dt><dd>€30 per participant, materials included</dd></div>
+          <div><dt>Instructor</dt><dd>Manuel Carrasco García</dd></div>
         </dl>
         <div class="event-extra">
-          <h3>Weâ€™ll also experiment with</h3>
+          <h3>We’ll also experiment with</h3>
           <p>Multimeters, cells and batteries; resistors and LEDs; motors and servomotors; and the ESP32 board.</p>
         </div>
         <div class="actions">
@@ -45,6 +46,7 @@ import { site } from '../../i18n/site';
     </div>
   </section>
   <LedGame lang="en" />
+  <RgbGame lang="en" />
   <section class="section">
     <div class="container grid-2" style="gap:48px; align-items:start;">
       <div class="reveal">

@@ -241,6 +241,28 @@ ul { padding-left: 1.2em; }
 .led-game[data-brightness="medium"] .led-rays { opacity: 0.7; }
 .led-game[data-brightness="low"] .led-rays { opacity: 0.45; }
 .led-state-readout { min-height: 3.2em; margin: 12px 0 0; color: var(--petroleo); font-weight: 600; }
+.rgb-game { padding: clamp(24px, 4vw, 40px); }
+.rgb-game-heading { max-width: 760px; }
+.rgb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr); gap: 32px; align-items: start; margin-top: 24px; }
+.rgb-stage { display: grid; justify-items: center; gap: 14px; padding: 24px; border-radius: 12px; background: #0f2b33; color: #dbe9ea; }
+.rgb-target { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+.rgb-swatch { width: 40px; height: 40px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.6); }
+.rgb-target strong { font-family: var(--font-brand); }
+.rgb-led { display: grid; place-items: center; width: 168px; height: 168px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #16323a, #0a1e24); }
+.rgb-led-light { width: 104px; height: 104px; border-radius: 50%; background: #000; transition: background-color 120ms linear, box-shadow 120ms linear; }
+.rgb-hex { margin: 0; font-family: var(--font-brand); font-weight: 700; letter-spacing: 0.05em; }
+.rgb-progress { margin: 0; font-size: 0.88rem; color: #9ac5c3; }
+.rgb-controls { display: grid; gap: 18px; }
+.rgb-channel { display: grid; gap: 6px; }
+.rgb-channel label { display: flex; justify-content: space-between; font-weight: 600; }
+.rgb-channel output { font-family: var(--font-brand); font-weight: 700; color: var(--petroleo); }
+.rgb-channel input[type="range"] { width: 100%; margin: 0; }
+.rgb-channel-red input { accent-color: #d63d3d; }
+.rgb-channel-green input { accent-color: #2f9e63; }
+.rgb-channel-blue input { accent-color: #3a6fd8; }
+.rgb-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.rgb-feedback { min-height: 3.2em; margin: 0; padding: 12px 14px; border-left: 4px solid var(--ambar); background: var(--ambar-suave); }
+.rgb-game :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; }
 .led-game-controls { display: grid; gap: 18px; }
 .led-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
 .led-step-number { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--turquesa-suave); color: var(--petroleo); font-family: var(--font-brand); font-weight: 700; }
@@ -365,6 +387,7 @@ ul { padding-left: 1.2em; }
   .banner { padding: 30px 24px; }
   .event-promo-card, .event-facts { grid-template-columns: 1fr; }
   .led-game-layout { grid-template-columns: 1fr; }
+  .rgb-layout { grid-template-columns: 1fr; }
   .led-game { padding: 20px; }
   .led-circuit-board { padding: 10px; }
   .led-svg-label { font-size: 18px; }

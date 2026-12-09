@@ -1,0 +1,201 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEnglish = lang === 'en';
+
+const copy = isEnglish
+  ? {
+      eyebrow: 'Interactive challenge',
+      title: 'Mix the LED colour',
+      lead: 'Inside an RGB LED there are three lights: red, green and blue. Change their intensity and watch how the colour appears.',
+      target: 'Target colour',
+      progress: (n: number) => `Colour ${n} of 3`,
+      red: 'Red',
+      green: 'Green',
+      blue: 'Blue',
+      check: 'Check colour',
+      next: 'Another colour',
+      exact: 'Each channel goes from 0 (off) to 255 (full power). The three together make the light you see.',
+    }
+  : {
+      eyebrow: 'Reto interactivo',
+      title: 'Mezcla el color del LED',
+      lead: 'Dentro de un LED RGB hay tres luces: roja, verde y azul. Cambia su intensidad y mira cómo aparece el color.',
+      target: 'Color objetivo',
+      progress: (n: number) => `Color ${n} de 3`,
+      red: 'Rojo',
+      green: 'Verde',
+      blue: 'Azul',
+      check: 'Comprobar color',
+      next: 'Otro color',
+      exact: 'Cada canal va de 0 (apagado) a 255 (máxima intensidad). Los tres juntos forman la luz que ves.',
+    };
+
+const targets = isEnglish
+  ? [
+      { name: 'White', r: 255, g: 255, b: 255 },
+      { name: 'Turquoise', r: 25, g: 167, b: 161 },
+      { name: 'Amber', r: 242, g: 165, b: 65 },
+    ]
+  : [
+      { name: 'Blanco', r: 255, g: 255, b: 255 },
+      { name: 'Turquesa', r: 25, g: 167, b: 161 },
+      { name: 'Ámbar', r: 242, g: 165, b: 65 },
+    ];
+---
+
+<section class="section rgb-game-section" aria-labelledby="rgb-game-title">
+  <div class="container">
+    <article
+      class="card rgb-game"
+      data-rgb-game
+      data-targets={JSON.stringify(targets)}
+      data-lang={lang}
+    >
+      <header class="rgb-game-heading">
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <h2 id="rgb-game-title">{copy.title}</h2>
+        <p class="lead">{copy.lead}</p>
+      </header>
+
+      <div class="rgb-layout">
+        <div class="rgb-stage">
+          <div class="rgb-target">
+            <span>{copy.target}</span>
+            <span class="rgb-swatch" data-rgb-swatch aria-hidden="true"></span>
+            <strong data-rgb-target-name></strong>
+          </div>
+          <div class="rgb-led" aria-hidden="true">
+            <span class="rgb-led-light" data-rgb-led></span>
+          </div>
+          <p class="rgb-hex" data-rgb-hex>#000000</p>
+          <p class="rgb-progress" data-rgb-progress></p>
+        </div>
+
+        <div class="rgb-controls">
+          <div class="rgb-channel rgb-channel-red">
+            <label for={`rgb-red-${lang}`}>
+              <span>{copy.red}</span>
+              <output for={`rgb-red-${lang}`} data-rgb-value="r">0</output>
+            </label>
+            <input id={`rgb-red-${lang}`} type="range" min="0" max="255" step="1" value="0" data-rgb-channel="r" />
+          </div>
+          <div class="rgb-channel rgb-channel-green">
+            <label for={`rgb-green-${lang}`}>
+              <span>{copy.green}</span>
+              <output for={`rgb-green-${lang}`} data-rgb-value="g">0</output>
+            </label>
+            <input id={`rgb-green-${lang}`} type="range" min="0" max="255" step="1" value="0" data-rgb-channel="g" />
+          </div>
+          <div class="rgb-channel rgb-channel-blue">
+            <label for={`rgb-blue-${lang}`}>
+              <span>{copy.blue}</span>
+              <output for={`rgb-blue-${lang}`} data-rgb-value="b">0</output>
+            </label>
+            <input id={`rgb-blue-${lang}`} type="range" min="0" max="255" step="1" value="0" data-rgb-channel="b" />
+          </div>
+
+          <div class="rgb-actions">
+            <button class="btn btn-primary btn-small" type="button" data-rgb-check>{copy.check}</button>
+            <button class="btn btn-outline btn-small" type="button" data-rgb-next>{copy.next}</button>
+          </div>
+
+          <p class="rgb-feedback" data-rgb-feedback aria-live="polite">
+            {copy.exact}
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { toHex, channelFeedback, isMatch } from '../scripts/rgb-game.js';
+
+  document.querySelectorAll<HTMLElement>('[data-rgb-game]').forEach((game) => {
+    const isEnglish = game.dataset.lang === 'en';
+    const targets = JSON.parse(game.dataset.targets || '[]') as Array<{ name: string; r: number; g: number; b: number }>;
+    const sliders = {
+      r: game.querySelector<HTMLInputElement>('[data-rgb-channel="r"]')!,
+      g: game.querySelector<HTMLInputElement>('[data-rgb-channel="g"]')!,
+      b: game.querySelector<HTMLInputElement>('[data-rgb-channel="b"]')!,
+    };
+    const values = {
+      r: game.querySelector<HTMLOutputElement>('[data-rgb-value="r"]')!,
+      g: game.querySelector<HTMLOutputElement>('[data-rgb-value="g"]')!,
+      b: game.querySelector<HTMLOutputElement>('[data-rgb-value="b"]')!,
+    };
+    const swatch = game.querySelector<HTMLElement>('[data-rgb-swatch]')!;
+    const targetName = game.querySelector<HTMLElement>('[data-rgb-target-name]')!;
+    const led = game.querySelector<HTMLElement>('[data-rgb-led]')!;
+    const hexLabel = game.querySelector<HTMLElement>('[data-rgb-hex]')!;
+    const progress = game.querySelector<HTMLElement>('[data-rgb-progress]')!;
+    const feedback = game.querySelector<HTMLElement>('[data-rgb-feedback]')!;
+    const checkButton = game.querySelector<HTMLButtonElement>('[data-rgb-check]')!;
+    const nextButton = game.querySelector<HTMLButtonElement>('[data-rgb-next]')!;
+    const channelNames = isEnglish
+      ? { r: 'red', g: 'green', b: 'blue' }
+      : { r: 'rojo', g: 'verde', b: 'azul' };
+    const labels = isEnglish
+      ? { low: 'raise the', high: 'lower the', and: 'and' }
+      : { low: 'sube el', high: 'baja el', and: 'y' };
+    let index = 0;
+
+    const current = () => ({
+      r: Number(sliders.r.value),
+      g: Number(sliders.g.value),
+      b: Number(sliders.b.value),
+    });
+
+    function render() {
+      const colour = current();
+      const target = targets[index];
+      const hex = toHex(colour);
+      led.style.backgroundColor = hex;
+      led.style.boxShadow = `0 0 70px 14px rgba(${colour.r}, ${colour.g}, ${colour.b}, 0.55)`;
+      hexLabel.textContent = hex;
+      (Object.keys(values) as Array<keyof typeof values>).forEach((key) => {
+        values[key].textContent = String(colour[key]);
+      });
+      swatch.style.backgroundColor = toHex(target);
+      swatch.style.boxShadow = `0 0 18px rgba(${target.r}, ${target.g}, ${target.b}, 0.45)`;
+      targetName.textContent = target.name;
+      progress.textContent = isEnglish ? `Colour ${index + 1} of ${targets.length}` : `Color ${index + 1} de ${targets.length}`;
+    }
+
+    function check() {
+      const colour = current();
+      const target = targets[index];
+      if (isMatch(target, colour)) {
+        feedback.textContent = isEnglish
+          ? `You got it! ${colour.r}, ${colour.g} and ${colour.b} make ${target.name.toLowerCase()}.`
+          : `¡Lo has conseguido! ${colour.r}, ${colour.g} y ${colour.b} forman ${target.name.toLowerCase()}.`;
+        return;
+      }
+      const pending = channelFeedback(target, colour).filter((channel) => channel.status !== 'ok');
+      const parts = pending.slice(0, 2).map((channel) =>
+        `${channel.status === 'low' ? labels.low : labels.high} ${channelNames[channel.key as 'r' | 'g' | 'b']}`
+      );
+      const detail = parts.length > 1 ? `${parts[0]} ${labels.and} ${parts[1]}` : parts[0];
+      feedback.textContent = isEnglish ? `Almost: ${detail}.` : `Casi: ${detail}.`;
+    }
+
+    Object.values(sliders).forEach((slider) => slider.addEventListener('input', render));
+    checkButton.addEventListener('click', check);
+    nextButton.addEventListener('click', () => {
+      index = (index + 1) % targets.length;
+      render();
+      feedback.textContent = isEnglish
+        ? 'Change the three channels until the LED matches the target colour.'
+        : 'Cambia los tres canales hasta que el LED coincida con el color objetivo.';
+    });
+
+    render();
+    feedback.textContent = isEnglish
+      ? 'Change the three channels until the LED matches the target colour.'
+      : 'Cambia los tres canales hasta que el LED coincida con el color objetivo.';
+  });
+</script>
