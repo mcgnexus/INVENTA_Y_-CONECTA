@@ -19,6 +19,9 @@ const copy = isEnglish
       check: 'Check colour',
       next: 'Another colour',
       exact: 'Each channel goes from 0 (off) to 255 (full power). The three together make the light you see.',
+      resistors: 'Resistors (one per colour)',
+      resistorsHint: 'They protect each LED by limiting the current.',
+      tooLow: '100 Ω lets too much current through: the LED can overheat. Use 220 Ω or more.',
     }
   : {
       eyebrow: 'Reto interactivo',
@@ -32,7 +35,16 @@ const copy = isEnglish
       check: 'Comprobar color',
       next: 'Otro color',
       exact: 'Cada canal va de 0 (apagado) a 255 (máxima intensidad). Los tres juntos forman la luz que ves.',
+      resistors: 'Resistencias (una por color)',
+      resistorsHint: 'Protegen cada LED limitando la corriente.',
+      tooLow: '100 Ω deja pasar demasiada corriente: el LED puede calentarse. Usa 220 Ω o más.',
     };
+
+const channels = [
+  { key: 'r', label: copy.red },
+  { key: 'g', label: copy.green },
+  { key: 'b', label: copy.blue },
+] as const;
 
 const targets = isEnglish
   ? [
@@ -171,6 +183,24 @@ const targets = isEnglish
             <input id={`rgb-blue-${lang}`} type="range" min="0" max="255" step="1" value="0" data-rgb-channel="b" />
           </div>
 
+          <fieldset class="rgb-resistors">
+            <legend>{copy.resistors}</legend>
+            <p class="rgb-resistors-hint">{copy.resistorsHint}</p>
+            {channels.map((channel) => (
+              <div class="rgb-resistor-row" data-rgb-resistor-row={channel.key}>
+                <label for={`rgb-res-${channel.key}-${lang}`}>{channel.label}</label>
+                <select id={`rgb-res-${channel.key}-${lang}`} data-rgb-resistor={channel.key}>
+                  <option value="100">100 Ω</option>
+                  <option value="220">220 Ω</option>
+                  <option value="330" selected>330 Ω</option>
+                  <option value="1000">1 kΩ</option>
+                </select>
+                <output for={`rgb-res-${channel.key}-${lang}`} data-rgb-current={channel.key}>3,0 mA</output>
+              </div>
+            ))}
+            <p class="rgb-warning" data-rgb-warning hidden>{copy.tooLow}</p>
+          </fieldset>
+
           <div class="rgb-actions">
             <button class="btn btn-primary btn-small" type="button" data-rgb-check>{copy.check}</button>
             <button class="btn btn-outline btn-small" type="button" data-rgb-next>{copy.next}</button>
@@ -186,7 +216,7 @@ const targets = isEnglish
 </section>
 
 <script>
-  import { toHex, channelFeedback, isMatch } from '../scripts/rgb-game.js';
+  import { toHex, channelFeedback, isMatch, ledCurrentMa } from '../scripts/rgb-game.js';
 
   document.querySelectorAll<HTMLElement>('[data-rgb-game]').forEach((game) => {
     const isEnglish = game.dataset.lang === 'en';
@@ -214,6 +244,17 @@ const targets = isEnglish
       g: game.querySelector<SVGGElement>('[data-rgb-chip="g"]')!,
       b: game.querySelector<SVGGElement>('[data-rgb-chip="b"]')!,
     };
+    const resistors = {
+      r: game.querySelector<HTMLSelectElement>('[data-rgb-resistor="r"]')!,
+      g: game.querySelector<HTMLSelectElement>('[data-rgb-resistor="g"]')!,
+      b: game.querySelector<HTMLSelectElement>('[data-rgb-resistor="b"]')!,
+    };
+    const currents = {
+      r: game.querySelector<HTMLOutputElement>('[data-rgb-current="r"]')!,
+      g: game.querySelector<HTMLOutputElement>('[data-rgb-current="g"]')!,
+      b: game.querySelector<HTMLOutputElement>('[data-rgb-current="b"]')!,
+    };
+    const warning = game.querySelector<HTMLElement>('[data-rgb-warning]')!;
     const hexLabel = game.querySelector<HTMLElement>('[data-rgb-hex]')!;
     const progress = game.querySelector<HTMLElement>('[data-rgb-progress]')!;
     const feedback = game.querySelector<HTMLElement>('[data-rgb-feedback]')!;
@@ -243,6 +284,16 @@ const targets = isEnglish
         branches[key].style.opacity = String(level);
         chips[key].style.opacity = String(level);
       });
+      let tooLow = false;
+      (Object.keys(resistors) as Array<keyof typeof resistors>).forEach((key) => {
+        const ohms = Number(resistors[key].value);
+        const current = ledCurrentMa(3, 2, ohms);
+        currents[key].textContent = `${current.toFixed(1).replace('.', isEnglish ? '.' : ',')} mA`;
+        const row = game.querySelector<HTMLElement>(`[data-rgb-resistor-row="${key}"]`);
+        row?.classList.toggle('is-warning', ohms <= 100);
+        if (ohms <= 100) tooLow = true;
+      });
+      warning.hidden = !tooLow;
       hexLabel.textContent = hex;
       (Object.keys(values) as Array<keyof typeof values>).forEach((key) => {
         values[key].textContent = String(colour[key]);
@@ -271,6 +322,7 @@ const targets = isEnglish
     }
 
     Object.values(sliders).forEach((slider) => slider.addEventListener('input', render));
+    Object.values(resistors).forEach((select) => select.addEventListener('change', render));
     checkButton.addEventListener('click', check);
     nextButton.addEventListener('click', () => {
       index = (index + 1) % targets.length;

@@ -262,6 +262,17 @@ ul { padding-left: 1.2em; }
 .rgb-channel-green input { accent-color: #2f9e63; }
 .rgb-channel-blue input { accent-color: #3a6fd8; }
 .rgb-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.rgb-resistors { margin: 0; padding: 14px 16px; border: 1px solid var(--borde); border-radius: 10px; min-width: 0; }
+.rgb-resistors legend { padding: 0 6px; font-family: var(--font-brand); font-weight: 700; font-size: 0.92rem; color: var(--petroleo); }
+.rgb-resistors-hint { margin: 0 0 10px; font-size: 0.9rem; color: #5a6a6e; }
+.rgb-resistor-row { display: grid; grid-template-columns: 66px minmax(88px, 1fr) auto; gap: 10px; align-items: center; padding: 4px 0; }
+.rgb-resistor-row label { font-weight: 600; }
+.rgb-resistor-row select { min-height: 36px; padding: 7px 10px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: var(--grafito); font: inherit; }
+.rgb-resistor-row output { min-width: 62px; text-align: right; font-family: var(--font-brand); font-weight: 700; font-size: 0.9rem; color: var(--petroleo); }
+.rgb-resistor-row.is-warning select { border-color: #c27c12; }
+.rgb-resistor-row.is-warning output { color: #9a5c0a; }
+.rgb-warning { margin: 10px 0 0; padding: 8px 10px; border-left: 4px solid #c27c12; background: var(--ambar-suave); font-size: 0.88rem; }
+.rgb-warning[hidden] { display: none; }
 .rgb-feedback { min-height: 3.2em; margin: 0; padding: 12px 14px; border-left: 4px solid var(--ambar); background: var(--ambar-suave); }
 .rgb-game :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; }
 .led-game-controls { display: grid; gap: 18px; }

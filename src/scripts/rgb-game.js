@@ -21,3 +21,8 @@ export function channelFeedback(target, current, tolerance = 24) {
 export function isMatch(target, current, tolerance = 24) {
   return channelFeedback(target, current, tolerance).every((channel) => channel.status === 'ok');
 }
+
+export function ledCurrentMa(supplyV, forwardV, resistance) {
+  if (!resistance || resistance <= 0) return 0;
+  return Math.max(0, ((supplyV - forwardV) / resistance) * 1000);
+}
