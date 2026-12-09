@@ -122,9 +122,9 @@ ul { padding-left: 1.2em; }
   font-size: 1.05rem; color: #5a6a6e; border-left: 4px solid var(--ambar);
   padding-left: 18px; margin: 24px 0 0; font-style: italic; max-width: 640px;
 }
-.hero-visual { position: relative; min-height: 380px; }
+.hero-visual { position: relative; }
 .circuit-canvas {
-  width: 100%; height: 420px; border-radius: 24px;
+  width: 100%; height: auto; aspect-ratio: 520 / 360; border-radius: 24px;
   background: linear-gradient(180deg, #123B46 0%, #1a4f5c 100%);
   box-shadow: 0 20px 60px rgba(18,59,70,0.25);
   position: relative; overflow: hidden;
@@ -138,11 +138,14 @@ ul { padding-left: 1.2em; }
 }
 .hero-badge .dot { width: 12px; height: 12px; background: var(--ambar); border-radius: 50%; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{ transform:scale(1); opacity:1;} 50%{ transform:scale(1.5); opacity:0.5;} }
+.spark-ring { animation: spark 2.6s ease-in-out infinite; }
+@keyframes spark { 0%,100%{ opacity:0.35; } 50%{ opacity:0.95; } }
 
 /* Cards / grids */
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
 .card {
   background: #fff; border: 1px solid #e6ecec; border-radius: var(--radio);
   padding: 30px; box-shadow: 0 2px 8px rgba(18,59,70,0.04);
@@ -351,7 +354,6 @@ ul { padding-left: 1.2em; }
 @media (max-width: 980px) {
   .hero-grid, .grid-3, .grid-4, .footer-grid, .sim-body, .contact-grid { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr; }
-  .hero-visual { min-height: 280px; }
 }
 @media (max-width: 700px) {
   .hero-grid, .grid-2, .grid-3, .grid-4, .footer-grid, .sim-body, .contact-grid { grid-template-columns: 1fr; }
@@ -367,9 +369,17 @@ ul { padding-left: 1.2em; }
   .led-circuit-board { padding: 10px; }
   .led-svg-label { font-size: 18px; }
   .event-promo-card { padding: 24px; }
-  .circuit-canvas { height: 300px; }
   .hero-badge { position: static; margin-top: 16px; }
 }
+@media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .led-diode, .switch-lever, .led-rays, .led-glow, .led-body, .led-wire { transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .circuit-pulses { display: none; }
 }

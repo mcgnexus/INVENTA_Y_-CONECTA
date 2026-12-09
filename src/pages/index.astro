@@ -20,14 +20,13 @@ const lang = 'es';
       </div>
       <div class="hero-visual">
         <div class="circuit-canvas" aria-hidden="true">
-          <svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="40 30 520 360" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
                 <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(125,218,213,0.08)" stroke-width="1"/>
               </pattern>
-              <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             </defs>
-            <rect width="600" height="420" fill="url(#grid)"/>
+            <rect x="40" y="30" width="520" height="360" fill="url(#grid)"/>
             <!-- traces -->
             <g stroke="#2a8a8a" stroke-width="2.5" fill="none" stroke-linecap="round">
               <path d="M80 100 H200 V160 H320 V100 H440" class="trace"/>
@@ -44,33 +43,34 @@ const lang = 'es';
               <circle cx="180" cy="240" r="7"/><circle cx="300" cy="320" r="7"/>
             </g>
             <!-- center chip -->
-            <rect x="240" y="170" width="100" height="70" rx="8" fill="#0f3a44" stroke="#19A7A1" stroke-width="2"/>
-            <text x="290" y="200" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#7ddad5" font-weight="700">IDEA</text>
-            <text x="290" y="220" text-anchor="middle" font-family="Sora,sans-serif" font-size="8" fill="#9ac5c3">→ PROYECTO</text>
-            <g stroke="#19A7A1" stroke-width="2"><line x1="240" y1="190" x2="225" y2="190"/><line x1="240" y1="210" x2="225" y2="210"/><line x1="340" y1="190" x2="355" y2="190"/><line x1="340" y1="210" x2="355" y2="210"/></g>
+            <rect x="232" y="168" width="116" height="76" rx="8" fill="#0f3a44" stroke="#19A7A1" stroke-width="2"/>
+            <text x="290" y="197" text-anchor="middle" font-family="Sora,sans-serif" font-size="15" fill="#7ddad5" font-weight="700">IDEA</text>
+            <text x="290" y="218" text-anchor="middle" font-family="Sora,sans-serif" font-size="10" fill="#9ac5c3">PROYECTO</text>
+            <g stroke="#19A7A1" stroke-width="2">
+              <line x1="217" y1="190" x2="232" y2="190"/><line x1="217" y1="212" x2="232" y2="212"/>
+              <line x1="348" y1="190" x2="363" y2="190"/><line x1="348" y1="212" x2="363" y2="212"/>
+            </g>
             <!-- spark -->
-            <g filter="url(#glow)" class="spark">
-              <circle cx="290" cy="205" r="18" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.6"/>
-              <circle cx="290" cy="205" r="4" fill="#F2A541"/>
+            <g class="spark">
+              <circle class="spark-ring" cx="250" cy="206" r="7" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.6"/>
+              <circle cx="250" cy="206" r="3" fill="#F2A541"/>
             </g>
             <!-- moving pulses -->
-            <circle r="4" fill="#F2A541" filter="url(#glow)">
-              <animateMotion dur="4s" repeatCount="indefinite" path="M80 100 H200 V160 H320 V100 H440"/>
-            </circle>
-            <circle r="4" fill="#7ddad5" filter="url(#glow)">
-              <animateMotion dur="5s" repeatCount="indefinite" path="M80 300 H180 V240 H300 V320 H440 V260"/>
-            </circle>
-            <circle r="3" fill="#F2A541" filter="url(#glow)">
-              <animateMotion dur="3.5s" repeatCount="indefinite" path="M320 100 V60 H520 V200 H440 V260"/>
-            </circle>
-            <!-- labels -->
-            <text x="80" y="82" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">comprender</text>
-            <text x="290" y="350" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">experimentar</text>
-            <text x="480" y="90" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="11" fill="#9ac5c3">crear</text>
-            <!-- decorative resistor -->
-            <g transform="translate(400,290)">
-              <path d="M0 0 L10 0 L15 -10 L25 10 L35 -10 L45 10 L50 0 L60 0" fill="none" stroke="#F2A541" stroke-width="2"/>
+            <g class="circuit-pulses">
+              <circle r="4" fill="#F2A541">
+                <animateMotion dur="4s" repeatCount="indefinite" path="M80 100 H200 V160 H320 V100 H440"/>
+              </circle>
+              <circle r="4" fill="#7ddad5">
+                <animateMotion dur="5s" repeatCount="indefinite" path="M80 300 H180 V240 H300 V320 H440 V260"/>
+              </circle>
+              <circle r="3" fill="#F2A541">
+                <animateMotion dur="3.5s" repeatCount="indefinite" path="M320 100 V60 H520 V200 H440 V260"/>
+              </circle>
             </g>
+            <!-- labels -->
+            <text x="120" y="82" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="15" fill="#9ac5c3">comprender</text>
+            <text x="420" y="352" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="15" fill="#9ac5c3">experimentar</text>
+            <text x="480" y="90" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="15" fill="#9ac5c3">crear</text>
           </svg>
         </div>
         <div class="hero-badge"><span class="dot"></span> Aprende haciendo</div>

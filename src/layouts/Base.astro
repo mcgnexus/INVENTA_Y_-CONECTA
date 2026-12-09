@@ -29,6 +29,7 @@ const skipLabel = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="theme-color" content="#123B46" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   <link rel="icon" type="image/svg+xml" href={url('/identidad/favicon.svg')} />
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="es" href={esUrl} />
@@ -47,6 +48,15 @@ const skipLabel = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
   </main>
   <Footer lang={lang} />
   <script>
+    const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+    const circuits = document.querySelectorAll<SVGSVGElement>('.circuit-canvas svg');
+    const syncMotion = () => circuits.forEach((svg) => {
+      if (motionQuery.matches) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    });
+    syncMotion();
+    motionQuery.addEventListener('change', syncMotion);
+
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
     }, { threshold: 0.12 });
