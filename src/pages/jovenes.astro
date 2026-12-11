@@ -4,8 +4,34 @@ import Base from '../layouts/Base.astro';
 import LedGame from '../components/LedGame.astro';
 import RgbGame from '../components/RgbGame.astro';
 import { site } from '../i18n/site';
+const siteUrl = Astro.site ?? new URL('https://inventa-y-conecta.vercel.app');
+const eventSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: '¡Pequeños inventores, grandes ideas! · Taller STEM en Nerja',
+  startDate: '2026-12-19T10:00:00+01:00',
+  endDate: '2026-12-19T13:00:00+01:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: 'Academia Aprende Inglés Jugando',
+    address: { '@type': 'PostalAddress', addressLocality: 'Nerja', addressRegion: 'Málaga', addressCountry: 'ES' },
+  },
+  image: [new URL(url('/cartel-taller-stem-nerja.jpeg'), siteUrl).href],
+  description: 'Taller STEM: construye luces de Navidad que cambian de color según la luz ambiente usando una LDR. También: tester, pilas y baterías, resistencias y LEDs, motores y servomotores, y placa ESP32.',
+  typicalAgeRange: '8-12',
+  organizer: { '@type': 'Person', name: 'Manuel Carrasco García' },
+  offers: {
+    '@type': 'Offer',
+    price: '30',
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    description: '30 € por participante, material incluido',
+  },
+};
 ---
-<Base title="Jóvenes" description="Línea Inventa y Conecta Jóvenes: electrónica, robótica y proyectos STEM para niños desde 8 años y jóvenes." lang="es" path="/jovenes/">
+<Base title="Jóvenes" description="Línea Inventa y Conecta Jóvenes: electrónica, robótica y proyectos STEM para niños desde 8 años y jóvenes." lang="es" path="/jovenes/" jsonLd={[eventSchema]}>
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Jóvenes</p>
@@ -43,7 +69,10 @@ import { site } from '../i18n/site';
         </div>
         <figure class="event-poster" id="cartel-taller-stem-nerja">
           <a href={url('/cartel-taller-stem-nerja.jpeg')} target="_blank" rel="noopener" aria-label="Ampliar cartel del taller STEM de Nerja">
-            <img src={url('/cartel-taller-stem-nerja.jpeg')} alt="Cartel anunciador del taller STEM de Nerja: Pequeños inventores, grandes ideas, el 19 de diciembre de 2026" loading="lazy" />
+            <picture>
+              <source type="image/avif" srcset={url('/cartel-taller-stem-nerja.avif')} />
+              <img src={url('/cartel-taller-stem-nerja.jpeg')} alt="Cartel anunciador del taller STEM de Nerja: Pequeños inventores, grandes ideas, el 19 de diciembre de 2026" width="1220" height="1289" loading="lazy" />
+            </picture>
           </a>
           <figcaption>Cartel anunciador. Pulsa sobre la imagen para verla a tamaño completo.</figcaption>
         </figure>

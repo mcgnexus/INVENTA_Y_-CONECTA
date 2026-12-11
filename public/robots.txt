@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://inventa-y-conecta.vercel.app/sitemap-index.xml
+Sitemap: https://mcgnexus.github.io/INVENTA_Y_-CONECTA/sitemap-index.xml

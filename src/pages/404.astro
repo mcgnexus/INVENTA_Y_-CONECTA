@@ -1,0 +1,28 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import { site } from '../i18n/site';
+---
+<Base title="404 · Página no encontrada" description="Página no encontrada / Page not found." lang="es" path="/404/">
+  <section class="page-hero">
+    <div class="container" style="max-width:860px;">
+      <p class="eyebrow">Error 404 · Error 404</p>
+      <h1>No encontramos esa página</h1>
+      <p class="lead">La dirección que buscas no existe o ha cambiado. / The page you are looking for does not exist or has moved.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={url('/')}>Ir al inicio</a>
+        <a class="btn btn-outline" href={url('/jovenes/')}>Taller STEM de Nerja</a>
+        <a class="btn btn-ghost" style="border-color:var(--borde); color:var(--petroleo);" href={url('/en/')}>Go to home (EN)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="notice-teal">
+        <strong>¿Buscabas algo concreto?</strong> Prueba desde el menú o escríbenos:
+        <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>.
+      </div>
+    </div>
+  </section>
+</Base>

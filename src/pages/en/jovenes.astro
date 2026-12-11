@@ -4,8 +4,34 @@ import Base from '../../layouts/Base.astro';
 import LedGame from '../../components/LedGame.astro';
 import RgbGame from '../../components/RgbGame.astro';
 import { site } from '../../i18n/site';
+const siteUrl = Astro.site ?? new URL('https://inventa-y-conecta.vercel.app');
+const eventSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Little inventors, big ideas! · STEM workshop in Nerja',
+  startDate: '2026-12-19T10:00:00+01:00',
+  endDate: '2026-12-19T13:00:00+01:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: 'Academia Aprende Inglés Jugando',
+    address: { '@type': 'PostalAddress', addressLocality: 'Nerja', addressRegion: 'Málaga', addressCountry: 'ES' },
+  },
+  image: [new URL(url('/cartel-taller-stem-nerja.jpeg'), siteUrl).href],
+  description: 'STEM workshop: build Christmas lights that change color according to ambient light using an LDR. Also: multimeter, batteries, resistors and LEDs, motors and servos, and the ESP32 board.',
+  typicalAgeRange: '8-12',
+  organizer: { '@type': 'Person', name: 'Manuel Carrasco García' },
+  offers: {
+    '@type': 'Offer',
+    price: '30',
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    description: '€30 per participant, materials included',
+  },
+};
 ---
-<Base title="Youth" description="Inventa y Conecta Youth: electronics, robotics and STEM projects for children from age 8 and young people." lang="en" path="/en/jovenes/">
+<Base title="Youth" description="Inventa y Conecta Youth: electronics, robotics and STEM projects for children from age 8 and young people." lang="en" path="/en/jovenes/" jsonLd={[eventSchema]}>
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Youth</p>

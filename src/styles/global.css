@@ -52,7 +52,7 @@ ul { padding-left: 1.2em; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-brand); font-size: 0.85rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--turquesa);
+  letter-spacing: 0.08em; text-transform: uppercase; color: #0f7a76;
   margin-bottom: 14px;
 }
 .eyebrow::before { content: ''; width: 28px; height: 3px; background: var(--ambar); border-radius: 2px; }
@@ -291,8 +291,8 @@ ul { padding-left: 1.2em; }
   border-bottom: 1px solid #e4ecec;
 }
 .page-hero p.lead { margin-top: 8px; }
-.breadcrumb { font-size: 0.88rem; color: #6a7a7d; margin-bottom: 18px; font-family: var(--font-brand); }
-.breadcrumb a { color: #6a7a7d; }
+.breadcrumb { font-size: 0.88rem; color: #5a6a6e; margin-bottom: 18px; font-family: var(--font-brand); }
+.breadcrumb a { color: #5a6a6e; }
 .line-logo { width: min(320px, 100%); height: auto; margin: 0 0 18px; }
 
 /* Info blocks */
@@ -344,7 +344,7 @@ ul { padding-left: 1.2em; }
 .sim-readout .formula { font-family: var(--font-brand); font-weight: 700; color: var(--petroleo); margin-bottom: 6px; }
 .wire-diagram { margin: 16px 0; padding: 10px; background: #fff; border-radius: 10px; border: 1px solid #e3eaea; }
 .wire-diagram svg { width: 100%; height: auto; max-height: 200px; }
-.account-note { margin-top: 16px; font-size: 0.88rem; color: #6a7a7d; padding: 12px 14px; background: #f3f7f7; border-radius: 8px; }
+.account-note { margin-top: 16px; font-size: 0.88rem; color: #5a6a6e; padding: 12px 14px; background: #f3f7f7; border-radius: 8px; }
 
 /* Form / contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
