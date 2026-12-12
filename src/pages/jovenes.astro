@@ -30,8 +30,33 @@ const eventSchema = {
     description: '30 € por participante, material incluido',
   },
 };
+const figurasSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: '¡Pinta tu figurita personalizada! · Taller creativo de figuras 3D en Almuñécar',
+  startDate: '2026-12-28T17:00:00+01:00',
+  endDate: '2026-12-28T19:00:00+01:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: 'Academia MR.C, Calle Tetuán 20, Almuñécar',
+    address: { '@type': 'PostalAddress', addressLocality: 'Almuñécar', addressRegion: 'Granada', addressCountry: 'ES' },
+  },
+  image: [new URL(url('/cartel-taller-figuras-3d.jpeg'), siteUrl).href],
+  description: 'Taller de pintura de figuritas de impresión 3D: tu figurita, modelada a partir de tu foto, y te la llevas a casa. Pintura con acrílicos paso a paso.',
+  typicalAgeRange: '8-12',
+  organizer: { '@type': 'Person', name: 'Manuel Carrasco García' },
+  offers: {
+    '@type': 'Offer',
+    price: '25',
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    description: '25 € por participante, material incluido',
+  },
+};
 ---
-<Base title="Jóvenes" description="Línea Inventa y Conecta Jóvenes: electrónica, robótica y proyectos STEM para niños desde 8 años y jóvenes." lang="es" path="/jovenes/" jsonLd={[eventSchema]}>
+<Base title="Jóvenes" description="Línea Inventa y Conecta Jóvenes: electrónica, robótica y proyectos STEM para niños desde 8 años y jóvenes." lang="es" path="/jovenes/" jsonLd={[eventSchema, figurasSchema]}>
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Jóvenes</p>
@@ -73,6 +98,41 @@ const eventSchema = {
               <source type="image/avif" srcset={url('/cartel-taller-stem-nerja.avif')} />
               <img src={url('/cartel-taller-stem-nerja.jpeg')} alt="Cartel anunciador del taller STEM de Nerja: Pequeños inventores, grandes ideas, el 19 de diciembre de 2026" width="1220" height="1289" loading="lazy" />
             </picture>
+          </a>
+          <figcaption>Cartel anunciador. Pulsa sobre la imagen para verla a tamaño completo.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="taller-figuras-3d" aria-labelledby="figuras-title">
+    <div class="container">
+      <article class="card event-details reveal">
+        <div class="event-details-heading">
+          <p class="eyebrow">Taller creativo · Almuñécar</p>
+          <h2 id="figuras-title">¡Pinta tu figurita personalizada!</h2>
+          <p class="lead">Taller de pintura de figuritas de impresión 3D. Tu figurita, modelada a partir de tu foto, ¡y te la llevas a casa!</p>
+          <p>Usaremos un escaneado de tu foto para crear una figurita 3D única, y luego la pintaremos con acrílicos paso a paso.</p>
+        </div>
+        <dl class="event-facts">
+          <div><dt>Fecha</dt><dd>Lunes, 28 de diciembre de 2026</dd></div>
+          <div><dt>Horario</dt><dd>17:00–19:00</dd></div>
+          <div><dt>Lugar</dt><dd>Academia MR.C, Calle Tetuán 20, Almuñécar</dd></div>
+          <div><dt>Edad</dt><dd>Niños y niñas de 8 a 12 años</dd></div>
+          <div><dt>Precio</dt><dd>25 € por participante, material incluido</dd></div>
+          <div><dt>Imparte</dt><dd>Manuel Carrasco García</dd></div>
+        </dl>
+        <div class="event-extra">
+          <h3>Además también aprenderemos</h3>
+          <p>A pintar con acrílicos y mezclar colores; a conocer cómo se crea una figurita 3D; a diseñar detalles y dar vida a tu creación; y a expresarte con creatividad y paciencia.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href={site.phoneHref}>Llamar para información e inscripción: {site.phoneDisplay}</a>
+          <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
+        </div>
+        <figure class="event-poster" id="cartel-taller-figuras-3d">
+          <a href={url('/cartel-taller-figuras-3d.jpeg')} target="_blank" rel="noopener" aria-label="Ampliar cartel del taller de figuritas 3D">
+            <img src={url('/cartel-taller-figuras-3d.jpeg')} alt="Cartel anunciador del taller de pintura de figuritas de impresión 3D de Almuñécar: pinta tu figurita personalizada, el 28 de diciembre de 2026" width="1024" height="1024" loading="lazy" />
           </a>
           <figcaption>Cartel anunciador. Pulsa sobre la imagen para verla a tamaño completo.</figcaption>
         </figure>

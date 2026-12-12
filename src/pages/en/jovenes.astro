@@ -30,8 +30,33 @@ const eventSchema = {
     description: '€30 per participant, materials included',
   },
 };
+const figurasSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Paint your own custom figure! · Creative 3D-figure workshop in Almuñécar',
+  startDate: '2026-12-28T17:00:00+01:00',
+  endDate: '2026-12-28T19:00:00+01:00',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  location: {
+    '@type': 'Place',
+    name: 'Academia MR.C, Calle Tetuán 20, Almuñécar',
+    address: { '@type': 'PostalAddress', addressLocality: 'Almuñécar', addressRegion: 'Granada', addressCountry: 'ES' },
+  },
+  image: [new URL(url('/cartel-taller-figuras-3d.jpeg'), siteUrl).href],
+  description: '3D-printed figure painting workshop: your figure, modelled from your photo, and you take it home. Step-by-step acrylic painting.',
+  typicalAgeRange: '8-12',
+  organizer: { '@type': 'Person', name: 'Manuel Carrasco García' },
+  offers: {
+    '@type': 'Offer',
+    price: '25',
+    priceCurrency: 'EUR',
+    availability: 'https://schema.org/InStock',
+    description: '€25 per participant, materials included',
+  },
+};
 ---
-<Base title="Youth" description="Inventa y Conecta Youth: electronics, robotics and STEM projects for children from age 8 and young people." lang="en" path="/en/jovenes/" jsonLd={[eventSchema]}>
+<Base title="Youth" description="Inventa y Conecta Youth: electronics, robotics and STEM projects for children from age 8 and young people." lang="en" path="/en/jovenes/" jsonLd={[eventSchema, figurasSchema]}>
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Youth</p>
@@ -67,6 +92,37 @@ const eventSchema = {
         </div>
         <p class="event-poster-link">
           <a href={url('/jovenes/#cartel-taller-stem-nerja')}>View the original Spanish workshop poster</a>
+        </p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="taller-figuras-3d" aria-labelledby="figuras-title">
+    <div class="container">
+      <article class="card event-details reveal">
+        <div class="event-details-heading">
+          <p class="eyebrow">Creative workshop · Almuñécar</p>
+          <h2 id="figuras-title">Paint your own custom figure!</h2>
+          <p class="lead">3D-printed figure painting workshop. Your figure, modelled from your photo, and you take it home!</p>
+          <p>We’ll use a scan of your photo to create a unique 3D figure, then paint it with acrylics step by step.</p>
+        </div>
+        <dl class="event-facts">
+          <div><dt>Date</dt><dd>Monday, December 28, 2026</dd></div>
+          <div><dt>Time</dt><dd>17:00–19:00</dd></div>
+          <div><dt>Venue</dt><dd>Academia MR.C, Calle Tetuán 20, Almuñécar</dd></div>
+          <div><dt>Age</dt><dd>Children aged 8–12</dd></div>
+          <div><dt>Price</dt><dd>€25 per participant, materials included</dd></div>
+          <div><dt>Instructor</dt><dd>Manuel Carrasco García</dd></div>
+        </dl>
+        <div class="event-extra">
+          <h3>We’ll also learn</h3>
+          <p>How to paint with acrylics and mix colours; how a 3D figure is created; how to design details and bring your creation to life; and how to express yourself with creativity and patience.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href={site.phoneHref}>Call for information and registration: {site.phoneDisplay}</a>
+          <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Register via WhatsApp</a>
+        </div>
+        <p class="event-poster-link">
+          <a href={url('/jovenes/#cartel-taller-figuras-3d')}>View the original Spanish workshop poster</a>
         </p>
       </article>
     </div>
