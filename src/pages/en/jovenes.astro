@@ -122,12 +122,23 @@ const figurasSchema = {
           <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Register via WhatsApp</a>
         </div>
         <figure class="event-poster">
-          <video width="640" height="360" controls preload="none" muted loop playsinline poster={url('/funko-turntable-360-poster.jpg')}>
-            <source src={url('/funko-turntable-360-640.webm')} type="video/webm" />
-            <source src={url('/funko-turntable-360-640.mp4')} type="video/mp4" />
-            Your browser cannot play the video.
-          </video>
-          <figcaption>Your figure in 360° (5 s, loads only when you press play).</figcaption>
+          <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+          <model-viewer
+            src={url('/funko-figura-web.glb')}
+            poster={url('/funko-turntable-360-poster.jpg')}
+            alt="Interactive 3D Funko-style figure from the workshop: drag to rotate 360 degrees"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="1500"
+            rotation-per-second="60deg"
+            shadow-intensity="0.5"
+            exposure="1"
+            loading="lazy"
+            reveal="interaction"
+            style="width:100%;height:360px;background:#000"
+          >
+          </model-viewer>
+          <figcaption>Your figure in interactive 3D (61k tris, ~1 MB, loads on scroll into view). Drag to rotate.</figcaption>
         </figure>
         <p class="event-poster-link">
           <a href={url('/jovenes/#cartel-taller-figuras-3d')}>View the original Spanish workshop poster</a>
