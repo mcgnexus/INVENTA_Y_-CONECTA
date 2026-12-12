@@ -121,6 +121,14 @@ const figurasSchema = {
           <a class="btn btn-primary" href={site.phoneHref}>Call for information and registration: {site.phoneDisplay}</a>
           <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Register via WhatsApp</a>
         </div>
+        <figure class="event-poster">
+          <video width="640" height="360" controls preload="none" muted loop playsinline poster={url('/funko-turntable-360-poster.jpg')}>
+            <source src={url('/funko-turntable-360-640.webm')} type="video/webm" />
+            <source src={url('/funko-turntable-360-640.mp4')} type="video/mp4" />
+            Your browser cannot play the video.
+          </video>
+          <figcaption>Your figure in 360° (5 s, loads only when you press play).</figcaption>
+        </figure>
         <p class="event-poster-link">
           <a href={url('/jovenes/#cartel-taller-figuras-3d')}>View the original Spanish workshop poster</a>
         </p>

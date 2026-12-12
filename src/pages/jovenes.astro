@@ -130,6 +130,14 @@ const figurasSchema = {
           <a class="btn btn-primary" href={site.phoneHref}>Llamar para información e inscripción: {site.phoneDisplay}</a>
           <a class="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
         </div>
+        <figure class="event-poster">
+          <video width="640" height="360" controls preload="none" muted loop playsinline poster={url('/funko-turntable-360-poster.jpg')}>
+            <source src={url('/funko-turntable-360-640.webm')} type="video/webm" />
+            <source src={url('/funko-turntable-360-640.mp4')} type="video/mp4" />
+            Tu navegador no puede reproducir el vídeo.
+          </video>
+          <figcaption>Tu figurita en 360° (5 s, solo se carga al pulsar reproducir).</figcaption>
+        </figure>
         <figure class="event-poster" id="cartel-taller-figuras-3d">
           <a href={url('/cartel-taller-figuras-3d.jpeg')} target="_blank" rel="noopener" aria-label="Ampliar cartel del taller de figuritas 3D">
             <img src={url('/cartel-taller-figuras-3d.jpeg')} alt="Cartel anunciador del taller de pintura de figuritas de impresión 3D de Almuñécar: pinta tu figurita personalizada, el 28 de diciembre de 2026" width="1024" height="1024" loading="lazy" />

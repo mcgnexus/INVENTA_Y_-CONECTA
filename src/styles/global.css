@@ -211,7 +211,7 @@ ul { padding-left: 1.2em; }
 .event-details .actions { margin-top: 24px; }
 .event-poster { max-width: 560px; margin: 32px auto 0; text-align: center; }
 .event-poster a { display: inline-block; border-radius: 10px; }
-.event-poster img { width: 100%; height: auto; border: 1px solid var(--borde); border-radius: 10px; }
+.event-poster img, .event-poster video { width: 100%; height: auto; border: 1px solid var(--borde); border-radius: 10px; background: #000; }
 .event-poster figcaption, .event-poster-link { margin: 10px 0 0; font-size: 0.95rem; }
 .event-poster-link { margin-top: 20px; }
 .led-game { padding: clamp(24px, 4vw, 40px); }
