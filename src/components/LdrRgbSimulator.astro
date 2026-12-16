@@ -1,0 +1,128 @@
+---
+interface Props { lang?: 'es' | 'en'; }
+const { lang = 'es' } = Astro.props;
+const isEnglish = lang === 'en';
+const idPrefix = `ldr-rgb-${lang}`;
+const channelLabels = isEnglish ? { r: 'Red', g: 'Green', b: 'Blue' } : { r: 'Rojo', g: 'Verde', b: 'Azul' };
+---
+
+<section class="section ldr-rgb-section" aria-labelledby={`${idPrefix}-title`}>
+  <div class="container">
+    <article class="card ldr-rgb-lab" data-ldr-rgb>
+      <header class="ldr-heading">
+        <p class="eyebrow">{isEnglish ? 'Light sensor experiment' : 'Experimento con sensor de luz'}</p>
+        <h2 id={`${idPrefix}-title`}>{isEnglish ? 'How does light change an RGB LED?' : '¿Cómo cambia la luz un LED RGB?'}</h2>
+        <p class="lead">
+          {isEnglish
+            ? 'Adjust the light on each LDR and observe the estimated resistance, current and colour mix.'
+            : 'Ajusta la luz de cada LDR y observa la resistencia, la corriente estimada y la mezcla de color.'}
+        </p>
+        <p class="ldr-help">{isEnglish ? 'Each slider step changes the light by a factor of 10. Model: 5 V; red 820 Ω, green/blue 330 Ω.' : 'Cada paso del control multiplica la luz por 10. Modelo: 5 V; rojo 820 Ω, verde/azul 330 Ω.'}</p>
+      </header>
+
+      <div class="ldr-layout">
+        <div class="ldr-controls">
+          {(['r', 'g', 'b'] as const).map((channel) => (
+            <div class="ldr-channel" data-channel={channel}>
+              <label for={`${idPrefix}-${channel}`}>{channelLabels[channel]} · LDR</label>
+              <div class="ldr-slider-row">
+                <input id={`${idPrefix}-${channel}`} type="range" min="0" max="5" step="1" value="3" data-lux-channel={channel} />
+                <output data-lux-value for={`${idPrefix}-${channel}`}>1.000</output>
+                <span>{isEnglish ? 'lux' : 'lux'}</span>
+              </div>
+              <p class="ldr-readout" aria-live="polite" aria-atomic="true">
+                <span>R<sub>LDR</sub>: <strong data-ldr-resistance>—</strong></span>
+                <span>I: <strong data-ldr-current>—</strong></span>
+              </p>
+            </div>
+          ))}
+          <button class="btn btn-outline btn-small" type="button" data-ldr-reset>{isEnglish ? 'Reset to 1,000 lux' : 'Restablecer a 1.000 lux'}</button>
+        </div>
+
+        <div class="ldr-preview-wrap">
+          <p class="ldr-preview-label">{isEnglish ? 'Estimated light mix' : 'Mezcla de luz estimada'}</p>
+          <div class="ldr-preview" data-ldr-preview role="img" aria-label={isEnglish ? 'Estimated RGB light mix' : 'Mezcla de luz RGB estimada'}></div>
+          <output class="ldr-hex" data-ldr-hex aria-live="polite" aria-atomic="true">#000000</output>
+          <p class="ldr-caveat">
+            {isEnglish
+              ? 'Simplified educational model using the documented LDR curve and prototype components. It is not a measurement of a physical LED or a safety check.'
+              : 'Modelo educativo simplificado con la curva LDR y los componentes documentados del prototipo. No mide un LED real ni verifica la seguridad del montaje.'}
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { simulateLdrRgb } from '../scripts/ldr-rgb-simulator.js';
+  import { toHex } from '../scripts/rgb-game.js';
+
+  document.querySelectorAll<HTMLElement>('[data-ldr-rgb]').forEach((lab) => {
+    const sliders = Array.from(lab.querySelectorAll<HTMLInputElement>('[data-lux-channel]'));
+    const reset = lab.querySelector<HTMLButtonElement>('[data-ldr-reset]')!;
+    const preview = lab.querySelector<HTMLElement>('[data-ldr-preview]')!;
+    const hex = lab.querySelector<HTMLOutputElement>('[data-ldr-hex]')!;
+    const isEnglish = document.documentElement.lang === 'en';
+    const luxFormatter = new Intl.NumberFormat(isEnglish ? 'en-US' : 'es-ES', { maximumFractionDigits: 0 });
+
+    function render() {
+      const luxByChannel: { r: number; g: number; b: number } = { r: 1000, g: 1000, b: 1000 };
+      sliders.forEach((slider) => {
+        const channel = slider.dataset.luxChannel as 'r' | 'g' | 'b';
+        const lux = 10 ** Number(slider.value);
+        luxByChannel[channel] = lux;
+        const row = slider.closest<HTMLElement>('[data-channel]')!;
+        row.querySelector<HTMLOutputElement>('[data-lux-value]')!.textContent = luxFormatter.format(lux);
+      });
+
+      const result = simulateLdrRgb(luxByChannel);
+      const { r, g, b } = result.color;
+      const color = `rgb(${r}, ${g}, ${b})`;
+      preview.style.backgroundColor = color;
+      preview.setAttribute('aria-label', isEnglish
+        ? `Estimated RGB mix: red ${r}, green ${g}, blue ${b}`
+        : `Mezcla RGB estimada: rojo ${r}, verde ${g}, azul ${b}`);
+      hex.textContent = `${toHex(result.color)} · RGB ${r}, ${g}, ${b}`;
+
+      sliders.forEach((slider) => {
+        const channel = slider.dataset.luxChannel as 'r' | 'g' | 'b';
+        const values = result.channels[channel];
+        const row = slider.closest<HTMLElement>('[data-channel]')!;
+        row.querySelector<HTMLElement>('[data-ldr-resistance]')!.textContent = `${values.resistanceOhms.toFixed(0)} Ω`;
+        row.querySelector<HTMLElement>('[data-ldr-current]')!.textContent = `${values.currentMa.toFixed(2).replace('.', isEnglish ? '.' : ',')} mA`;
+      });
+    }
+
+    sliders.forEach((slider) => slider.addEventListener('input', render));
+    reset.addEventListener('click', () => {
+      sliders.forEach((slider) => { slider.value = '3'; });
+      render();
+      sliders[0]?.focus();
+    });
+    render();
+  });
+</script>
+
+<style>
+  .ldr-rgb-lab { border-top: 4px solid var(--turquesa); }
+  .ldr-heading { max-width: 760px; }
+  .ldr-help { margin: 0; color: #556668; font-size: .92rem; }
+  .ldr-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 30px; margin-top: 24px; }
+  .ldr-controls { display: grid; gap: 14px; align-content: start; }
+  .ldr-channel { padding: 14px 16px; border: 1px solid var(--borde); border-radius: 10px; background: #f8faf9; }
+  .ldr-channel label { color: var(--petroleo); font-weight: 700; }
+  .ldr-slider-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; margin-top: 8px; }
+  .ldr-slider-row input { width: 100%; accent-color: var(--turquesa); }
+  .ldr-slider-row output { min-width: 64px; text-align: right; color: var(--petroleo); font-family: var(--font-brand); font-weight: 700; }
+  .ldr-slider-row span { color: #556668; font-size: .9rem; }
+  .ldr-readout { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0 0; color: #556668; font-size: .9rem; }
+  .ldr-readout strong { color: var(--petroleo); }
+  .ldr-preview-wrap { display: grid; align-content: start; gap: 12px; }
+  .ldr-preview-label { margin: 0; color: var(--petroleo); font-family: var(--font-brand); font-weight: 700; }
+  .ldr-preview { min-height: 220px; border: 1px solid var(--borde); border-radius: 14px; background: rgb(54, 52, 52); box-shadow: inset 0 0 36px rgba(0,0,0,.18); }
+  .ldr-hex { color: var(--petroleo); font-family: var(--font-brand); font-size: 1.1rem; font-weight: 700; }
+  .ldr-caveat { margin: 0; color: #556668; font-size: .92rem; }
+  .ldr-rgb-lab :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; }
+  @media (max-width: 700px) { .ldr-layout { grid-template-columns: 1fr; } .ldr-preview { min-height: 170px; } }
+</style>

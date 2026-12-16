@@ -1,0 +1,148 @@
+---
+interface Props { lang?: 'es' | 'en'; }
+const { lang = 'es' } = Astro.props;
+const isEnglish = lang === 'en';
+const idPrefix = `resistor-lab-${lang}`;
+---
+
+<section class="section resistor-lab-section" aria-labelledby={`${idPrefix}-title`}>
+  <div class="container">
+    <article class="card resistor-lab" data-resistor-lab>
+      <header class="lab-heading">
+        <p class="eyebrow">{isEnglish ? 'Explore current' : 'Explora la corriente'}</p>
+        <h2 id={`${idPrefix}-title`}>{isEnglish ? 'Choose the LED resistor' : 'Elige la resistencia del LED'}</h2>
+        <p class="lead">
+          {isEnglish
+            ? 'Change one value and see how it affects current and resistor power.'
+            : 'Cambia un valor y observa cómo afecta a la corriente y a la potencia de la resistencia.'}
+        </p>
+      </header>
+
+      <div class="resistor-lab-grid">
+        <div class="lab-inputs">
+          <div class="lab-control">
+            <label for={`${idPrefix}-supply`}>{isEnglish ? 'Supply voltage' : 'Tensión de la fuente'}</label>
+            <div class="lab-inline-value"><input id={`${idPrefix}-supply`} type="range" min="3" max="9" step="0.5" value="5" data-supply /><output data-supply-value for={`${idPrefix}-supply`}>5 V</output></div>
+          </div>
+
+          <div class="lab-control">
+            <label for={`${idPrefix}-led`}>{isEnglish ? 'LED colour and forward voltage' : 'Color y tensión directa del LED'}</label>
+            <select id={`${idPrefix}-led`} data-led>
+              <option value="2">{isEnglish ? 'Red (about 2.0 V)' : 'Rojo (aprox. 2,0 V)'}</option>
+              <option value="3.1">{isEnglish ? 'Green (about 3.1 V)' : 'Verde (aprox. 3,1 V)'}</option>
+              <option value="3.1">{isEnglish ? 'Blue (about 3.1 V)' : 'Azul (aprox. 3,1 V)'}</option>
+            </select>
+          </div>
+
+          <div class="lab-control">
+            <label for={`${idPrefix}-resistance`}>{isEnglish ? 'Series resistor' : 'Resistencia en serie'}</label>
+            <select id={`${idPrefix}-resistance`} data-resistance>
+              <option value="100">100 Ω</option>
+              <option value="220">220 Ω</option>
+              <option value="330" selected>330 Ω</option>
+              <option value="680">680 Ω</option>
+              <option value="820">820 Ω</option>
+              <option value="1000">1 kΩ</option>
+              <option value="2200">2.2 kΩ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lab-results" data-results aria-live="polite" aria-atomic="true">
+          <h3>{isEnglish ? 'Estimated result' : 'Resultado estimado'}</h3>
+          <dl class="lab-metrics">
+            <div><dt>{isEnglish ? 'LED current' : 'Corriente del LED'}</dt><dd data-current>—</dd></div>
+            <div><dt>{isEnglish ? 'Resistor power' : 'Potencia en la resistencia'}</dt><dd data-power>—</dd></div>
+          </dl>
+          <p class="lab-status" data-status></p>
+          <p class="lab-formula">{isEnglish ? <>I = (V<sub>source</sub> − V<sub>LED</sub>) / R</> : <>I = (V<sub>fuente</sub> − V<sub>LED</sub>) / R</>}</p>
+        </div>
+      </div>
+
+      <p class="lab-caveat">
+        {isEnglish
+          ? 'Ideal estimate only. The 20 mA and 0.25 W warnings are simulator references, not universal component ratings. Check the datasheets and use adult supervision for a real circuit.'
+          : 'Estimación ideal. Los avisos de 20 mA y 0,25 W son referencias del simulador, no límites universales. Comprueba las fichas técnicas y trabaja con supervisión adulta en un circuito real.'}
+      </p>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { simulateLedCircuit, REFERENCE_MAX_CURRENT_MA, REFERENCE_RESISTOR_POWER_W } from '../scripts/resistor-simulator.js';
+
+  document.querySelectorAll<HTMLElement>('[data-resistor-lab]').forEach((lab) => {
+    const supply = lab.querySelector<HTMLInputElement>('[data-supply]')!;
+    const supplyValue = lab.querySelector<HTMLOutputElement>('[data-supply-value]')!;
+    const led = lab.querySelector<HTMLSelectElement>('[data-led]')!;
+    const resistance = lab.querySelector<HTMLSelectElement>('[data-resistance]')!;
+    const current = lab.querySelector<HTMLElement>('[data-current]')!;
+    const power = lab.querySelector<HTMLElement>('[data-power]')!;
+    const status = lab.querySelector<HTMLElement>('[data-status]')!;
+    const isEnglish = document.documentElement.lang === 'en';
+
+    function render() {
+      const result = simulateLedCircuit({
+        supplyV: supply.value,
+        ledForwardV: led.value,
+        resistanceOhms: resistance.value,
+      });
+      const decimal = isEnglish ? '.' : ',';
+      supplyValue.textContent = `${Number(supply.value).toFixed(1).replace('.', decimal)} V`;
+      current.textContent = `${result.currentMa.toFixed(2).replace('.', decimal)} mA`;
+      power.textContent = `${result.resistorPowerW.toFixed(3).replace('.', decimal)} W`;
+      status.dataset.state = result.status;
+
+      const messages = isEnglish
+        ? {
+            normal: `The model predicts current below its ${REFERENCE_MAX_CURRENT_MA} mA reference. Check the LED datasheet before building.`,
+            'insufficient-voltage': 'The supply does not exceed the LED forward voltage, so the model predicts no current.',
+            'over-current': `The estimate exceeds the simulator’s ${REFERENCE_MAX_CURRENT_MA} mA reference. Do not build without checking the component ratings.`,
+            invalid: 'Check the input values; this circuit cannot be calculated.',
+          }
+        : {
+            normal: `El modelo estima una corriente inferior a su referencia de ${REFERENCE_MAX_CURRENT_MA} mA. Comprueba la ficha del LED antes de montarlo.`,
+            'insufficient-voltage': 'La fuente no supera la tensión directa del LED; el modelo estima que no circulará corriente.',
+            'over-current': `La estimación supera la referencia de ${REFERENCE_MAX_CURRENT_MA} mA del simulador. No montes el circuito sin comprobar los límites de los componentes.`,
+            invalid: 'Revisa los valores; no se puede calcular este circuito.',
+          };
+      const powerWarning = result.exceedsPowerReference
+        ? (isEnglish
+            ? ` The resistor estimate also exceeds the ${REFERENCE_RESISTOR_POWER_W} W simulator reference.`
+            : ` La potencia estimada también supera la referencia de ${REFERENCE_RESISTOR_POWER_W.toLocaleString(isEnglish ? 'en-US' : 'es-ES')} W del simulador.`)
+        : '';
+      status.textContent = messages[result.status] + powerWarning;
+    }
+
+    supply.addEventListener('input', render);
+    led.addEventListener('change', render);
+    resistance.addEventListener('change', render);
+    render();
+  });
+</script>
+
+<style>
+  .resistor-lab { border-top: 4px solid var(--ambar); }
+  .lab-heading { max-width: 760px; }
+  .resistor-lab-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr); gap: 28px; margin-top: 24px; }
+  .lab-inputs { display: grid; gap: 18px; align-content: start; }
+  .lab-control { display: grid; gap: 8px; }
+  .lab-control > label { color: var(--petroleo); font-weight: 700; }
+  .lab-control select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: var(--grafito); font: inherit; }
+  .lab-inline-value { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+  .lab-inline-value input { width: 100%; accent-color: var(--turquesa); }
+  .lab-inline-value output { min-width: 64px; color: var(--petroleo); font-family: var(--font-brand); font-weight: 700; }
+  .lab-results { padding: 20px; border-radius: 12px; background: #f8faf9; border: 1px solid var(--borde); }
+  .lab-results h3 { margin-bottom: 12px; }
+  .lab-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+  .lab-metrics div { padding: 12px; background: #fff; border-radius: 8px; }
+  .lab-metrics dt { color: #556668; font-size: .9rem; }
+  .lab-metrics dd { margin: 4px 0 0; color: var(--petroleo); font-family: var(--font-brand); font-size: 1.2rem; font-weight: 700; }
+  .lab-status { min-height: 3em; margin: 14px 0 0; padding: 10px 12px; border-left: 4px solid var(--turquesa); background: var(--turquesa-suave); }
+  .lab-status[data-state="over-current"], .lab-status[data-state="invalid"] { border-color: #c27c12; background: var(--ambar-suave); }
+  .lab-status[data-state="insufficient-voltage"] { border-color: #8a9a9d; background: #eef2f2; }
+  .lab-formula { margin: 12px 0 0; color: #556668; font-family: var(--font-brand); font-size: .9rem; }
+  .lab-caveat { margin: 18px 0 0; color: #556668; font-size: .92rem; }
+  .resistor-lab :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 3px; }
+  @media (max-width: 700px) { .resistor-lab-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,6 +1,8 @@
 ---
 import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import ResistorLab from '../components/ResistorLab.astro';
+import LdrRgbSimulator from '../components/LdrRgbSimulator.astro';
 ---
 <Base title="Recursos" description="Recursos y simulador interactivo de Inventa y Conecta: experimenta con circuitos y aprende." lang="es" path="/recursos/">
   <section class="page-hero">
@@ -81,6 +83,9 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <ResistorLab lang="es" />
+  <LdrRgbSimulator lang="es" />
 
   <section class="section alt">
     <div class="container">
