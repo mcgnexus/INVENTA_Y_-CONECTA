@@ -10,7 +10,8 @@ import LdrRgbSimulator from '../../components/LdrRgbSimulator.astro';
       <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Resources</p>
       <p class="eyebrow">Learn by doing</p>
       <h1>Resources</h1>
-      <p class="lead">Interactive activities and materials to experiment. Practice works without an account; with an account (coming soon) you will be able to save progress and access more features.</p>
+      <p class="lead">Interactive activities and materials to experiment. Practice works without an account.</p>
+      <p style="margin-top:16px;"><a class="btn btn-primary" href={url('/en/jovenes/')}>Looking for a children's workshop? See the December workshops</a></p>
     </div>
   </section>
 
@@ -66,12 +67,6 @@ import LdrRgbSimulator from '../../components/LdrRgbSimulator.astro';
             <div class="notice-teal" style="margin-top:22px;">
               <strong>Try this:</strong> switch from 2 to 3 batteries in series and watch the voltmeter. Then switch to parallel: voltage goes back to 1.5 V, but available energy lasts longer.
             </div>
-            <div class="account-note">
-              <strong>With an account (coming soon):</strong> you will be able to save experiments, see more simulators and track progress. Account access will be connected later and will only ask for necessary data.
-              <div style="margin-top:10px;">
-                <button class="btn btn-small btn-outline" id="btn-save" type="button">Save experiment (account required)</button>
-                <span id="save-msg" style="display:none; margin-left:10px; font-size:0.85rem; color:#9a5c0a;">Accounts will be available soon.</span>
-              </div>
             </div>
           </div>
         </div>
@@ -82,18 +77,6 @@ import LdrRgbSimulator from '../../components/LdrRgbSimulator.astro';
   <ResistorLab lang="en" />
   <LdrRgbSimulator lang="en" />
 
-  <section class="section alt">
-    <div class="container">
-      <p class="eyebrow">Materials</p>
-      <h2>Downloads</h2>
-      <p class="lead">Sheets and guides to reinforce learning. We will publish materials here.</p>
-      <div class="grid-3" style="margin-top:24px;">
-        <article class="card reveal"><span class="tag tag-prep">Coming soon</span><h3>Sheet: Series vs. parallel</h3><p>Visual summary with the diagram and voltage calculation rule. Ideal to review after the simulator.</p><p style="color:#6a7a7d; font-size:0.9rem;">Format: printable PDF.</p></article>
-        <article class="card reveal"><span class="tag tag-prep">Coming soon</span><h3>Guide: My first circuit</h3><p>Basic components, safety and a first step-by-step build.</p><p style="color:#6a7a7d; font-size:0.9rem;">Format: printable PDF.</p></article>
-        <article class="card reveal"><span class="tag tag-prep">Coming soon</span><h3>Project template</h3><p>A sheet to plan an idea: question, materials, steps and what I learned.</p><p style="color:#6a7a7d; font-size:0.9rem;">Format: printable PDF.</p></article>
-      </div>
-    </div>
-  </section>
 </Base>
 <script>
   const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));

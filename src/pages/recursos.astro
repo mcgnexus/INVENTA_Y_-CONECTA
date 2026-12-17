@@ -10,7 +10,8 @@ import LdrRgbSimulator from '../components/LdrRgbSimulator.astro';
       <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Recursos</p>
       <p class="eyebrow">Aprender haciendo</p>
       <h1>Recursos</h1>
-      <p class="lead">Actividades interactivas y materiales para experimentar. La práctica funciona sin cuenta; con cuenta (próximamente) podrás guardar progreso y acceder a más utilidades.</p>
+      <p class="lead">Actividades interactivas y materiales para experimentar. La práctica funciona sin cuenta.</p>
+      <p style="margin-top:16px;"><a class="btn btn-primary" href={url('/jovenes/')}>¿Buscas un taller infantil? Ver los talleres de diciembre</a></p>
     </div>
   </section>
 
@@ -70,13 +71,6 @@ import LdrRgbSimulator from '../components/LdrRgbSimulator.astro';
             <div class="notice-teal" style="margin-top:22px;">
               <strong>Prueba esto:</strong> pasa de 2 a 3 pilas en serie y mira el voltímetro. Luego cambia a paralelo: el voltaje vuelve a 1,5 V, pero la energía disponible dura más.
             </div>
-
-            <div class="account-note">
-              <strong>Con cuenta (próximamente):</strong> podrás guardar tus experimentos, ver más simuladores y llevar tu progreso. El acceso con cuenta se conectará más adelante y pedirá solo los datos necesarios.
-              <div style="margin-top:10px;">
-                <button class="btn btn-small btn-outline" id="btn-save" type="button">Guardar experimento (requiere cuenta)</button>
-                <span id="save-msg" style="display:none; margin-left:10px; font-size:0.85rem; color:#9a5c0a;">Las cuentas estarán disponibles próximamente.</span>
-              </div>
             </div>
           </div>
         </div>
@@ -87,33 +81,6 @@ import LdrRgbSimulator from '../components/LdrRgbSimulator.astro';
   <ResistorLab lang="es" />
   <LdrRgbSimulator lang="es" />
 
-  <section class="section alt">
-    <div class="container">
-      <p class="eyebrow">Materiales</p>
-      <h2>Descargables</h2>
-      <p class="lead">Fichas y guías para reforzar lo aprendido. Iremos publicando materiales aquí.</p>
-      <div class="grid-3" style="margin-top:24px;">
-        <article class="card reveal">
-          <span class="tag tag-prep">Próximamente</span>
-          <h3>Ficha: Serie vs. paralelo</h3>
-          <p>Resumen visual con el esquema y la regla de cálculo del voltaje. Ideal para repasar después del simulador.</p>
-          <p style="color:#6a7a7d; font-size:0.9rem;">Formato: PDF imprimible.</p>
-        </article>
-        <article class="card reveal">
-          <span class="tag tag-prep">Próximamente</span>
-          <h3>Guía: Mi primer circuito</h3>
-          <p>Componentes básicos, seguridad y un primer montaje paso a paso.</p>
-          <p style="color:#6a7a7d; font-size:0.9rem;">Formato: PDF imprimible.</p>
-        </article>
-        <article class="card reveal">
-          <span class="tag tag-prep">Próximamente</span>
-          <h3>Plantilla de proyecto</h3>
-          <p>Hoja para planificar una idea: pregunta, materiales, pasos y qué he aprendido.</p>
-          <p style="color:#6a7a7d; font-size:0.9rem;">Formato: PDF imprimible.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 </Base>
 
 <script>
