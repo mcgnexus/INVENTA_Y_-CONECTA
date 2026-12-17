@@ -1,79 +1,26 @@
 ---
 import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import { site } from '../i18n/site';
 ---
-<Base title="Proyecto" description="Filosofía, método e historia de Inventa y Conecta." lang="es" path="/proyecto/">
+<Base title="Quiénes somos" description="Manuel Carrasco García, licenciado en Química con más de 20 años enseñando y experiencia en electrónica, programación e inteligencia artificial." lang="es" path="/proyecto/">
   <section class="page-hero">
     <div class="container">
-      <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Proyecto</p>
-      <p class="eyebrow">El proyecto</p>
-      <h1>Curiosidad, criterio y creación</h1>
-      <p class="lead">Inventa y Conecta nace para que las personas comprendan la tecnología y ganen confianza para crear, modificar y aplicar sus propias ideas.</p>
+      <p class="breadcrumb"><a href={url('/')}>Inicio</a> / Quiénes somos</p>
+      <p class="eyebrow">Quiénes somos</p>
+      <h1>Hola, soy Manuel Carrasco García</h1>
     </div>
   </section>
 
   <section class="section">
-    <div class="container grid-2" style="gap:48px;">
-      <div class="reveal">
-        <h2>La idea</h2>
-        <p>Inventa y Conecta es una iniciativa de educación y creación tecnológica impulsada por Manuel Carrasco. Acerca la electrónica, la robótica, la inteligencia artificial, la programación y otras tecnologías mediante explicaciones claras, experimentación y proyectos prácticos.</p>
-        <p>Queremos resultar cercanos y estimulantes sin parecer exclusivamente infantiles, y profesionales sin resultar distantes. Invitamos a aprender a cualquier edad desde la curiosidad, la práctica y el pensamiento propio.</p>
-        <h3 style="margin-top:28px;">Misión</h3>
-        <p>Enseñar tecnología mediante explicaciones comprensibles, experimentación con sentido y proyectos prácticos adaptados a cada público.</p>
-        <h3 style="margin-top:20px;">Visión</h3>
-        <p>Consolidar talleres para jóvenes y adultos, desarrollar un portal de recursos y evaluar, según demanda y viabilidad, proyectos de mayor continuidad y módulos didácticos como ElectroBloks.</p>
-      </div>
-      <div class="reveal">
-        <div class="card" style="background:var(--petroleo); color:#e6eff1; border:none;">
-          <p style="font-family:'Sora',sans-serif; font-size:1.3rem; line-height:1.5; color:#fff; margin:0;">«Comprender cómo funcionan las cosas es el primer paso para imaginar cómo podrían ser.»</p>
-          <p style="margin:18px 0 0; color:#9fc5c8; font-size:0.9rem;">Frase de origen · Manuel Carrasco</p>
-        </div>
-        <div class="notice" style="margin-top:20px;">
-          <strong>Nota de seguridad.</strong> La curiosidad que inspira el proyecto no invita a desmontar televisores ni aparatos conectados a la red o con componentes peligrosos: pueden conservar cargas incluso desenchufados.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container">
-      <p class="eyebrow">Filosofía de aprendizaje</p>
-      <h2>Principios que guían cada actividad</h2>
-      <div class="grid-3" style="margin-top:24px;">
-        <div class="card reveal"><h3>Curiosidad</h3><p>Una pregunta abre el aprendizaje. No hace falta querer ser ingeniera: basta con querer entender.</p></div>
-        <div class="card reveal"><h3>Construir para comprender</h3><p>Montar y programar sirve cuando se entiende qué hace cada parte y por qué ocurre el resultado.</p></div>
-        <div class="card reveal"><h3>Ejemplos cercanos</h3><p>Analogías como punto de entrada, nunca como sustituto de la explicación técnica.</p></div>
-        <div class="card reveal"><h3>Experimentar con sentido</h3><p>Probar, medir y comparar lo esperado con lo que ocurre. Un fallo bien analizado también enseña.</p></div>
-        <div class="card reveal"><h3>Ideas propias</h3><p>El objetivo es ganar criterio y confianza para imaginar y construir proyectos personales.</p></div>
-        <div class="card reveal"><h3>IA con criterio</h3><p>La IA como apoyo para comprender, no para copiar respuestas sin reflexión ni verificación.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">Transparencia</p>
-      <h2>Estado del proyecto</h2>
-      <div class="grid-2" style="gap:28px;">
-        <div class="card reveal">
-          <h3 style="color:#2f6b45;">Ya existe / confirmado</h3>
-          <ul>
-            <li>Experiencia impartiendo talleres y aprendizaje práctico real.</li>
-            <li>Nombre: Inventa y Conecta.</li>
-            <li>Lema: «Comprender. Experimentar. Crear.»</li>
-            <li>Dos líneas: Jóvenes y Tecnología.</li>
-            <li>Talleres de diciembre de 2026 ya anunciados: Nerja (19 de diciembre) y Almuñécar (28 de diciembre).</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <h3 style="color:#9a5c0a;">Próximos pasos</h3>
-          <ul>
-            <li>Programación regular de talleres y oferta de cursos para adultos.</li>
-            <li>Portal completo de recursos y comunidad.</li>
-            <li>ElectroBloks (módulos/kits): solo si se valida demanda, seguridad y viabilidad.</li>
-            <li>Programas, precios, fechas y condiciones concretas.</li>
-          </ul>
-        </div>
+    <div class="container" style="max-width:760px;">
+      <p class="lead">Soy licenciado en Química y llevo más de 20 años enseñando matemáticas, física, química y tecnología. A eso sumo una amplia experiencia en ingeniería electrónica, informática y programación, y un conocimiento profundo de la inteligencia artificial y de cómo aplicarla con criterio: en mis talleres la IA ayuda a pensar, no hace el trabajo por el alumno.</p>
+      <p>En Inventa y Conecta los niños no miran cómo se hacen las cosas: las hacen ellos, con las manos, en grupos pequeños de 6 a 8.</p>
+      <p>Cada taller parte de una pregunta sencilla y termina con algo que funciona y se llevan a casa: una luz que reacciona a la oscuridad, una figurita pintada por ellos. Sin conocimientos previos, con material incluido y experimentando con seguridad: baja tensión, supervisión directa y actividades pensadas para su edad.</p>
+      <p><strong>Comprender. Experimentar. Crear.</strong> Eso es lo que buscamos en cada sesión.</p>
+      <div class="actions" style="display:grid;gap:12px;margin-top:28px;max-width:480px;">
+        <a class="btn" style="display:block;width:100%;text-align:center;" href={url('/jovenes/')}>Ver los talleres de diciembre</a>
+        <a class="btn" style="display:block;width:100%;text-align:center;background:#25D366;color:#fff;" href={site.whatsappHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
       </div>
     </div>
   </section>
