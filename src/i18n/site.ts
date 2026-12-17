@@ -14,12 +14,12 @@ export type Lang = 'es' | 'en';
 
 export const ui = {
   es: {
-    nav: { home: 'Inicio', youth: 'Jóvenes', adults: 'Tecnología', resources: 'Recursos', project: 'Proyecto', contact: 'Contacto' },
+    nav: { home: 'Inicio', youth: 'Jóvenes', adults: 'Tecnología (adultos)', resources: 'Juegos y simuladores', project: 'Quiénes somos', contact: 'Contacto' },
     cta: { contact: 'Contactar', explore: 'Explorar recursos', youth: 'Línea Jóvenes', adults: 'Línea Tecnología' },
     footer: { rights: 'Inventa y Conecta', privacy: 'Privacidad', made: 'Comprender. Experimentar. Crear.' }
   },
   en: {
-    nav: { home: 'Home', youth: 'Youth', adults: 'Technology', resources: 'Resources', project: 'Project', contact: 'Contact' },
+    nav: { home: 'Home', youth: 'Youth', adults: 'Technology (adults)', resources: 'Games and simulators', project: 'About us', contact: 'Contact' },
     cta: { contact: 'Get in touch', explore: 'Explore resources', youth: 'Youth track', adults: 'Technology track' },
     footer: { rights: 'Inventa y Conecta', privacy: 'Privacy', made: 'Understand. Experiment. Create.' }
   }
