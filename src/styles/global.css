@@ -104,6 +104,14 @@ ul { padding-left: 1.2em; }
 .btn-primary:hover { box-shadow: 0 6px 20px rgba(242,165,65,0.35); }
 .btn-outline { border-color: var(--petroleo); color: var(--petroleo); background: transparent; }
 .btn-outline:hover { background: var(--petroleo); color: #fff; }
+.btn-whatsapp { background:#1faa55; color:#fff; }
+.btn-whatsapp:hover { box-shadow:0 6px 20px rgba(31,170,85,.35); }
+.btn-block { width:100%; justify-content:center; }
+.hero-workshops{display:grid;gap:10px;margin:22px 0 0;max-width:560px}
+.hero-workshop{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--borde);border-left:6px solid var(--ambar);border-radius:12px;padding:14px 16px;font-weight:700;color:var(--petroleo);text-decoration:none}
+.hero-workshop span:last-child{color:#1faa55;white-space:nowrap}
+.mobile-cta{display:none}
+.event-facts .fact-highlight{background:var(--ambar-suave);border-radius:8px;padding:10px 12px}
 .btn-ghost { border-color: rgba(255,255,255,0.4); color: #fff; background: transparent; }
 .btn-ghost:hover { background: rgba(255,255,255,0.1); }
 .btn-small { padding: 10px 18px; font-size: 0.85rem; }
@@ -111,7 +119,7 @@ ul { padding-left: 1.2em; }
 
 /* Hero */
 .hero {
-  position: relative; padding: 88px 0 72px; overflow: hidden;
+  position: relative; padding: 48px 0 44px; overflow: hidden;
   background: linear-gradient(160deg, #f7f5ef 0%, #eaf4f3 50%, #f7f5ef 100%);
 }
 .hero-grid {
@@ -410,6 +418,17 @@ ul { padding-left: 1.2em; }
   .led-svg-label { font-size: 18px; }
   .event-promo-card { padding: 24px; }
   .hero-badge { position: static; margin-top: 16px; }
+}
+@media (max-width: 700px) {
+  .hero { padding: 32px 0 36px; }
+  .hero-visual { display:none; }
+  .event-facts { grid-template-columns:1fr 1fr; gap:0 16px; }
+  .event-facts div { padding:10px 0; }
+  .event-details .actions { flex-direction:column; }
+  .event-details .actions .btn { width:100%; justify-content:center; }
+  .mobile-cta { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:60; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1px solid var(--borde); box-shadow:0 -6px 24px rgba(18,59,70,.14); }
+  .mobile-cta a { flex:1; justify-content:center; padding:13px 10px; }
+  body:has(.mobile-cta) { padding-bottom:76px; }
 }
 @media print {
   .reveal { opacity: 1 !important; transform: none !important; }

@@ -16,7 +16,7 @@ const eventSchema = {
   location: {
     '@type': 'Place',
     name: 'Academia Aprende Inglés Jugando',
-    address: { '@type': 'PostalAddress', addressLocality: 'Nerja', addressRegion: 'Málaga', addressCountry: 'ES' },
+    address: { '@type': 'PostalAddress', streetAddress: 'Avenida de Pescia 8', postalCode: '29780', addressLocality: 'Nerja', addressRegion: 'Málaga', addressCountry: 'ES' },
   },
   image: [new URL(url('/cartel-taller-stem-nerja.jpeg'), siteUrl).href],
   description: 'Taller STEM: construye luces de Navidad que cambian de color según la luz ambiente usando una LDR. También: tester, pilas y baterías, resistencias y LEDs, motores y servomotores, y placa ESP32.',
@@ -78,9 +78,12 @@ const figurasSchema = {
         <dl class="event-facts">
           <div><dt>Fecha</dt><dd>Sábado, 19 de diciembre de 2026</dd></div>
           <div><dt>Horario</dt><dd>10:00–13:00</dd></div>
-          <div><dt>Lugar</dt><dd>Academia Aprende Inglés Jugando, Nerja</dd></div>
+          <div><dt>Lugar</dt><dd>Academia Aprende Inglés Jugando, Avenida de Pescia 8, 29780 Nerja</dd></div>
           <div><dt>Edad</dt><dd>Niños y niñas de 8 a 12 años</dd></div>
           <div><dt>Precio</dt><dd>30 € por participante, material incluido</dd></div>
+          <div><dt>Qué llevar</dt><dd>Nada, material incluido</dd></div>
+          <div><dt>Plazas</dt><dd>Grupos de 6 a 8</dd></div>
+          <div><dt>Reserva</dt><dd>Reserva por WhatsApp</dd></div>
           <div><dt>Imparte</dt><dd>Manuel Carrasco García</dd></div>
         </dl>
         <div class="event-extra">
@@ -88,8 +91,8 @@ const figurasSchema = {
           <p>Tester, pilas y baterías; resistencias y luces LED; motores y servomotores; y la placa ESP32.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href={site.phoneHref}>Llamar para información e inscripción: {site.phoneDisplay}</a>
-          <a class="btn btn-outline" href={site.whatsappNerjaHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
+          <a class="btn btn-whatsapp btn-block" href={site.whatsappNerjaHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
+          <a class="btn btn-outline" href={site.phoneHref}>Llamar: {site.phoneDisplay}</a>
         </div>
         <figure class="event-poster" id="cartel-taller-stem-nerja">
           <a href={url('/cartel-taller-stem-nerja.jpeg')} target="_blank" rel="noopener" aria-label="Ampliar cartel del taller STEM de Nerja">
@@ -119,6 +122,10 @@ const figurasSchema = {
           <div><dt>Lugar</dt><dd>Academia MR.C, Calle Tetuán 20, Almuñécar</dd></div>
           <div><dt>Edad</dt><dd>Niños y niñas de 8 a 12 años</dd></div>
           <div><dt>Precio</dt><dd>25 € por participante, material incluido</dd></div>
+          <div><dt>Qué llevar</dt><dd>Nada, material incluido; ropa que se pueda manchar</dd></div>
+          <div><dt>Plazas</dt><dd>Grupos de 6 a 8</dd></div>
+          <div class="fact-highlight"><dt>Foto o dibujo</dt><dd><strong>Enviar foto o dibujo antes del 22 de diciembre</strong></dd></div>
+          <div><dt>Reserva</dt><dd>Reserva por WhatsApp</dd></div>
           <div><dt>Imparte</dt><dd>Manuel Carrasco García</dd></div>
         </dl>
         <div class="event-extra">
@@ -126,8 +133,8 @@ const figurasSchema = {
           <p>A pintar con acrílicos y mezclar colores; a conocer cómo se crea una figurita 3D; a diseñar detalles y dar vida a tu creación; y a expresarte con creatividad y paciencia.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href={site.phoneHref}>Llamar para información e inscripción: {site.phoneDisplay}</a>
-          <a class="btn btn-outline" href={site.whatsappAlmunecarHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
+          <a class="btn btn-whatsapp btn-block" href={site.whatsappAlmunecarHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
+          <a class="btn btn-outline" href={site.phoneHref}>Llamar: {site.phoneDisplay}</a>
         </div>
         <figure class="event-poster">
           <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
@@ -221,4 +228,8 @@ const figurasSchema = {
       </div>
     </div>
   </section>
+  <nav class="mobile-cta" aria-label="Inscripción rápida">
+    <a class="btn btn-outline" href={url('/jovenes/')}>Ver talleres</a>
+    <a class="btn btn-whatsapp" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp · Inscribirse</a>
+  </nav>
 </Base>

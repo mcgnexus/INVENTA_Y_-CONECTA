@@ -8,12 +8,14 @@ const lang = 'es';
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Educación y creación tecnológica</p>
-        <h1>Comprender.<br/>Experimentar.<br/>Crear.</h1>
-        <p class="lead">Acercamos la electrónica, la robótica, la inteligencia artificial y la programación mediante explicaciones claras, experimentación con sentido y proyectos prácticos.</p>
-        <p class="origin">«Comprender cómo funcionan las cosas es el primer paso para imaginar cómo podrían ser.»</p>
+        <p class="eyebrow">Comprender · Experimentar · Crear</p>
+        <h1>Talleres de electrónica y creatividad para niños de 8 a 12 años en Nerja y Almuñécar</h1>
+        <div class="hero-workshops">
+          <a class="hero-workshop" href={url('/jovenes/#taller-stem-nerja')}><span>Sábado 19 dic · Nerja</span><span>30 € →</span></a>
+          <a class="hero-workshop" href={url('/jovenes/#taller-figuras-3d')}><span>Lunes 28 dic · Almuñécar</span><span>25 € →</span></a>
+        </div>
         <div class="actions">
-          <a class="btn btn-primary" href={url('/jovenes/')}>Línea Jóvenes</a>
+          <a class="btn btn-whatsapp" href={site.whatsappHref} target="_blank" rel="noopener">Inscribirse por WhatsApp</a>
           <a class="btn btn-outline" href={url('/tecnologia/')}>Línea Tecnología</a>
         </div>
       </div>
@@ -85,7 +87,7 @@ const lang = 'es';
           <h2 id="event-promo-title">¡Pequeños inventores, grandes ideas!</h2>
           <p class="lead">El sábado 19 de diciembre de 2026 construiremos luces de Navidad que cambian de color según la luz ambiente, usando una LDR.</p>
           <p><strong>10:00–13:00 · 8–12 años · 30 €</strong> por participante, material incluido.</p>
-          <p>Academia Aprende Inglés Jugando, Nerja.</p>
+          <p>Academia Aprende Inglés Jugando, Avenida de Pescia 8, 29780 Nerja.</p>
         </div>
         <div class="actions event-actions">
           <a class="btn btn-primary" href={url('/jovenes/#taller-stem-nerja')}>Ver detalles e inscribirse</a>
@@ -214,4 +216,8 @@ const lang = 'es';
       </div>
     </div>
   </section>
+  <nav class="mobile-cta" aria-label="Inscripción rápida">
+    <a class="btn btn-outline" href={url('/jovenes/')}>Ver talleres</a>
+    <a class="btn btn-whatsapp" href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp · Inscribirse</a>
+  </nav>
 </Base>
