@@ -2,47 +2,29 @@
 import { url } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../i18n/site';
-const mailYouth = `mailto:${site.email}?subject=${encodeURIComponent('Youth workshops information - Inventa y Conecta')}&body=${encodeURIComponent('Hello,\n\nI would like information about youth workshops (electronics, robotics and STEM).\n\nName:\nParticipant age (optional):\nQuestion:\n')}`;
-const mailAdults = `mailto:${site.email}?subject=${encodeURIComponent('Adult training information - Inventa y Conecta')}&body=${encodeURIComponent('Hello,\n\nI would like information about adult training (AI, programming and applied technology).\n\nName:\nTopic of interest:\nQuestion:\n')}`;
 const mailGeneral = `mailto:${site.email}?subject=${encodeURIComponent('Contact - Inventa y Conecta')}`;
 ---
-<Base title="Contact" description="Contact Inventa y Conecta: information for youth workshops and adult technology training." lang="en" path="/en/contacto/">
+<Base title="Contact" description="Contact Inventa y Conecta and register for the December workshops on WhatsApp." lang="en" path="/en/contacto/">
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumb"><a href={url('/en/')}>Home</a> / Contact</p>
       <p class="eyebrow">Contact</p>
       <h1>Let's talk</h1>
-      <p class="lead">Choose the contact channel that best fits your enquiry. Write to us if you have a question.</p>
+      <p class="lead">Register for a workshop on WhatsApp or send us your question.</p>
     </div>
   </section>
   <section class="section">
     <div class="container">
-      <div class="contact-grid">
-        <article class="contact-card reveal" id="youth">
-          <span class="pill pill-youth">Youth · Families · Schools</span>
-          <h3 style="margin-top:14px;">Electronics, robotics and STEM workshops</h3>
-          <p class="desc">For children from age 8, young people, families and educational spaces interested in workshops.</p>
-          <div class="contact-line"><span class="label">Email</span><span><a href={mailYouth}>{site.email}</a></span></div>
-          <div class="contact-line"><span class="label">Phone</span><span><a href={site.phoneHref}>{site.phoneDisplay}</a></span></div>
-          <div class="contact-line"><span class="label">WhatsApp</span><span><a href={site.whatsappHref} target="_blank" rel="noopener">Open WhatsApp</a></span></div>
-          <div class="actions" style="margin-top:20px;"><a class="btn btn-primary btn-small" href={mailYouth}>Write about youth workshops</a></div>
-        </article>
-        <article class="contact-card reveal" id="adults">
-          <span class="pill pill-adult">Adults · Training</span>
-          <h3 style="margin-top:14px;">AI, programming and applied technology</h3>
-          <p class="desc">For adults who want to learn or apply technology in work or personal learning.</p>
-          <div class="contact-line"><span class="label">Email</span><span><a href={mailAdults}>{site.email}</a></span></div>
-          <div class="contact-line"><span class="label">Phone</span><span><a href={site.phoneHref}>{site.phoneDisplay}</a></span></div>
-          <div class="contact-line"><span class="label">WhatsApp</span><span><a href={site.whatsappHref} target="_blank" rel="noopener">Open WhatsApp</a></span></div>
-          <div class="actions" style="margin-top:20px;"><a class="btn btn-outline btn-small" href={mailAdults}>Write about adult training</a></div>
-        </article>
-      </div>
-      <div class="notice" style="margin-top:28px;"><strong>Confirmed workshops:</strong> the Nerja STEM workshop on December 19, 2026 and the Almuñécar 3D-figure workshop on December 28, 2026. For information and registration, call <a href={site.phoneHref}>{site.phoneDisplay}</a> or message us on <a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>. Data you send by email or WhatsApp will only be used to answer your request (see <a href={url('/en/privacidad/')}>Privacy</a>).</div>
-      <div class="card reveal" style="margin-top:28px; max-width:720px;">
-        <h3>General contact</h3>
-        <p>For partnerships with schools/spaces, press or other enquiries.</p>
-        <p><a href={mailGeneral}>{site.email}</a> · <a href={site.phoneHref}>{site.phoneDisplay}</a></p>
-      </div>
+      <article class="contact-card reveal" style="max-width:720px;">
+        <h3 style="margin-top:0;">December workshops</h3>
+        <div class="actions" style="display:grid;gap:12px;margin-top:16px;">
+          <a class="btn" style="display:block;width:100%;text-align:center;background:#25D366;color:#fff;" href={site.whatsappNerjaHref} target="_blank" rel="noopener">Register: Nerja, Saturday Dec 19</a>
+          <a class="btn" style="display:block;width:100%;text-align:center;background:#25D366;color:#fff;" href={site.whatsappAlmunecarHref} target="_blank" rel="noopener">Register: Almuñécar, Monday Dec 28</a>
+        </div>
+        <div class="contact-line" style="margin-top:20px;"><span class="label">Phone</span><span><a href={site.phoneHref}>{site.phoneDisplay}</a></span></div>
+        <div class="contact-line"><span class="label">Email</span><span><a href={mailGeneral}>{site.email}</a></span></div>
+        <p class="desc" style="margin-top:16px;">Data you send by email or WhatsApp will only be used to answer your request (see <a href={url('/en/privacidad/')}>Privacy</a>).</p>
+      </article>
     </div>
   </section>
 </Base>
